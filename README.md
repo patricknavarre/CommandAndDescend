@@ -4,7 +4,7 @@ A war strategy game for the browser. Take ground on a turn-based campaign map, c
 
 ## Play
 
-Open `index.html` in a desktop browser. There is nothing to install or build. An internet connection is needed the first time, because the page loads Three.js and two fonts from public CDNs.
+Open `index.html` in a desktop browser, keeping the `sfx` folder beside it. There is nothing to install or build. An internet connection is needed the first time, because the page loads Three.js and two fonts from public CDNs.
 
 To run it from a local server instead:
 
@@ -16,11 +16,14 @@ Then open http://localhost:8000.
 
 ## How it fits together
 
-- **Campaign:** a hex map with cities, supplies, research and an enemy that expands against you. Capture the enemy capital to win.
+- **Campaign:** a hex map with cities, four resources, buildings, research and an enemy that expands against you. Capture the enemy capital to win.
 - **Battle:** engaging an enemy opens a real-time battle on that ground, with the troops you have in that territory. Losses are permanent.
+- **Building an army:** plains bring manpower, forests supplies, hills steel and dry steppe fuel. Infantry can be raised in any city, armor needs a factory and aircraft need an airfield.
 - **First person:** take over any unit at any point in the battle. Your staff leads the rest while you fight.
 
 Single battles, Easy, Normal and Hard are available from the title screen.
+
+Tanks and other vehicles can run over enemy infantry. Keep your own head up: they can do it to you too.
 
 ## Eras
 
@@ -44,14 +47,19 @@ The full list is under **Controls** on the title screen.
 
 ## Code
 
-Everything is in `index.html`: markup, styles and one script, split by section comments.
+Everything except recorded sounds is in `index.html`: markup, styles and one script, split by section comments. Recorded sounds are in `sfx/`.
 
 | To change | Look for |
 |---|---|
 | Unit stats and weapons | `const T` and `const W` |
 | Eras, gear and landscapes | `const ERAS` |
 | Difficulty | `const DIFF` |
-| Sound effects (all synthesised) | `const FX` and `sfx()` |
+| Resources, yields and costs | `const RES`, `YIELD`, `SITE` and `COST` |
+| Weapon models | `function weapon` |
+| Soldier models and animation | `function soldierGeo` and `poseMan` |
+| Running people over | `function runOver` |
+| Synthesised sound effects | `const FX` and `sfx()` |
+| Recorded sound effects | `sfx/` and `clip()` |
 | Surface textures | `const SURF` |
 | Campaign map and cities | `const ROWS` and `CITY` |
 
