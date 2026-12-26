@@ -4,7 +4,7 @@ A war strategy game for the browser. Take ground on a turn-based campaign map, c
 
 ## Play
 
-Open `index.html` in a desktop browser, keeping the `sfx` folder beside it. There is nothing to install or build. An internet connection is needed the first time, because the page loads Three.js and two fonts from public CDNs.
+Open `index.html` in a desktop or mobile browser, keeping the `sfx` folder beside it. There is nothing to install or build. An internet connection is needed the first time, because the page loads Three.js and two fonts from public CDNs.
 
 To run it from a local server instead:
 
@@ -45,6 +45,17 @@ The full list is under **Controls** on the title screen.
 | Climb / descend (helicopter, drone) | ✕ / ○ | Space / C |
 | Pause | Options | Esc |
 
+### Touch
+
+On phones and tablets an on-screen controller appears in battle, with the same buttons as a PS5 controller.
+
+- **Tap** a unit to select it, twice for all of that kind, then tap ground or an enemy to send them.
+- **Drag** to move the view, **pinch** to zoom and **twist** to turn. Hold, then drag, to draw a box around units.
+- **In first person,** drag anywhere to aim, pinch to raise or lower your sights, and slide on R2 to fire and aim together. Push the left stick past its ring to sprint.
+- **On the campaign map,** pinch or scroll to zoom and drag to move.
+
+It can be turned off in the pause menu.
+
 ## Code
 
 Everything except recorded sounds is in `index.html`: markup, styles and one script, split by section comments. Recorded sounds are in `sfx/`.
@@ -59,6 +70,7 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Soldier models and animation | `function soldierGeo` and `poseMan` |
 | Running people over | `function runOver` |
 | Synthesised sound effects | `const FX` and `sfx()` |
+| On-screen controller and gestures | `readTouch` and `tpShow` |
 | Recorded sound effects | `sfx/` and `clip()` |
 | Surface textures | `const SURF` |
 | Campaign map and cities | `const ROWS` and `CITY` |
