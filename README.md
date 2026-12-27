@@ -56,6 +56,15 @@ On phones and tablets an on-screen controller appears in battle, with the same b
 
 It can be turned off in the pause menu.
 
+## Winning a campaign
+
+1. **Expand.** Take the weak grey territories around you. Hills and dry steppe give the steel and fuel that build tanks.
+2. **Split your army.** Send about double the defender's strength. Whoever stays can attack somewhere else in the same turn.
+3. **Take a second city,** then build armor and aircraft closer to the front.
+4. **Gather one strong army** and march it to Varrek.
+
+The number on a territory is its army's strength: infantry count 1, armor 3, aircraft 4. A red **!** means the enemy can take that territory next turn. The **Plan** panel lists your best moves, and tapping one does it.
+
 ## Sound
 
 The game asks for 222 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
@@ -84,6 +93,8 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Synthesised placeholders | `const FX` and `sfx()` |
 | On-screen controller and gestures | `readTouch` and `tpShow` |
 | Surface textures | `const SURF` |
+| Goals and suggested moves | `goals()` and `moves()` |
+| Enemy pace by difficulty | `endTurn()` and `NERVE` |
 | Campaign map and cities | `const ROWS` and `CITY` |
 
 Campaign progress and settings are saved in the browser's local storage.
