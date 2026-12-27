@@ -56,6 +56,16 @@ On phones and tablets an on-screen controller appears in battle, with the same b
 
 It can be turned off in the pause menu.
 
+## Sound
+
+The game asks for 222 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+
+- **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
+- **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
+- **Ship a sound:** put your masters in a `masters` folder and run `node tools/sounds.mjs`. It converts one-shots to MP3 and loops to FLAC, puts them in `sfx`, and updates `sfx/sounds.json`, which the game reads. It needs Node and ffmpeg. The `masters` folder stays out of the repository.
+- **Automatic guns** can be single shots, or a loop with an ending: `gulf_air_guns_loop_01.wav` plus `gulf_air_guns_tail_01.wav`.
+- **Levels:** set them in the Sound lab, press **Copy levels**, and paste them into `mix` in `sfx/sounds.json`.
+
 ## Code
 
 Everything except recorded sounds is in `index.html`: markup, styles and one script, split by section comments. Recorded sounds are in `sfx/`.
@@ -69,9 +79,10 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Weapon models | `function weapon` |
 | Soldier models and animation | `function soldierGeo` and `poseMan` |
 | Running people over | `function runOver` |
-| Synthesised sound effects | `const FX` and `sfx()` |
+| Every sound's name | `const CAT` |
+| When each sound plays | `fireSound`, `scape` and calls to `snd()` |
+| Synthesised placeholders | `const FX` and `sfx()` |
 | On-screen controller and gestures | `readTouch` and `tpShow` |
-| Recorded sound effects | `sfx/` and `clip()` |
 | Surface textures | `const SURF` |
 | Campaign map and cities | `const ROWS` and `CITY` |
 
