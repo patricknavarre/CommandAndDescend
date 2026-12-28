@@ -69,6 +69,32 @@ Each house has a med kit that restores full health and comes back after 45 secon
 - **Prone:** press R3 or ○, or C on the keyboard. You are harder to spot and hit, your aim is steadier, and you crawl. Jumping or sprinting gets you up.
 - **Camera:** press the touchpad button, or V on the keyboard.
 
+## Inside the tank
+
+Take over a tank and you sit in the gunner's seat, with working dials, a loader who handles real shells, and a hull and turret that move separately.
+
+| | PS5 controller | Keyboard and mouse |
+|---|---|---|
+| Left track / right track | L2 / R2 | WASD drives and steers |
+| Drive or reverse | ✕ | S |
+| Brake | ○ | Space |
+| Main gun / machine gun | R1 / L1 | Left click / F |
+| Turret and gun | Right stick | Mouse |
+| Gunsight | L3 | Hold right click |
+| Set the range | R3 | X |
+| Adjust the range | Left stick or ↑ ↓, in the sight | Wheel |
+| Change shell | □ | R |
+| Look around inside | Left stick | Hold Z |
+| Inside, hatch or third person | Touchpad | V |
+
+- **Steering:** pull both triggers evenly to go straight and unevenly to curve. One alone pivots the tank around its stopped track.
+- **Range:** shells drop, so set the range before you fire. From the Gulf War on a laser does it at once. Earlier, the commander takes a second to judge it, and can be slightly off. On Easy the range sets itself in single player.
+- **Shells:** AP is for armor. HE is for infantry and buildings.
+- **Older tanks** have no stabilizer, so the gun bounces with the hull. Stop before you fire.
+- **Your HQ** repairs the tank and restocks shells while you are parked beside it.
+
+The pause menu can turn off the trigger tracks, or realistic tank controls altogether. The on-screen controller on phones steers with the left stick.
+
 ## Playing with a friend
 
 Play at https://patricknavarre.github.io/CommandAndDescend/. Nobody needs an account.
@@ -92,7 +118,7 @@ The number on a territory is its army's strength: infantry count 1, armor 3, air
 
 ## Sound
 
-The game asks for 225 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 228 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
@@ -112,6 +138,7 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Resources, yields and costs | `const RES`, `YIELD`, `SITE` and `COST` |
 | Weapon models | `function weapon` |
 | Soldier models and animation | `function soldierGeo` and `poseMan` |
+| The tank's driving, gunnery and interior | `function stepTank`, `buildCab` and `drawSight` |
 | Running people over | `function runOver` |
 | Every sound's name | `const CAT` |
 | When each sound plays | `fireSound`, `scape` and calls to `snd()` |
