@@ -56,6 +56,12 @@ On phones and tablets an on-screen controller appears in battle, with the same b
 
 It can be turned off in the pause menu.
 
+## Houses and med kits
+
+Teal houses can be entered. They have two floors, a balcony and a flat roof with a low wall for cover. The stairs are at the back. Windows and doors let bullets through; walls and floors stop them. In the command view, select infantry and send them to a teal house, and up to six take the roof and balcony. The computer's soldiers use houses too.
+
+Each house has a med kit that restores full health and comes back after 45 seconds. A green cross marks it when you are close.
+
 ## Playing with a friend
 
 Play at https://patricknavarre.github.io/CommandAndDescend/. Nobody needs an account.
@@ -79,7 +85,7 @@ The number on a territory is its army's strength: infantry count 1, armor 3, air
 
 ## Sound
 
-The game asks for 222 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 224 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
@@ -105,6 +111,7 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Synthesised placeholders | `const FX` and `sfx()` |
 | On-screen controller and gestures | `readTouch` and `tpShow` |
 | Surface textures | `const SURF` |
+| Houses, stairs and med kits | the `Houses you can enter` section: `buildHouse()`, `footing()`, `garrison()` and `kits()` |
 | Two player battles | the `Two players` section: `sendWorld()`, `readWorld()`, `onMsg()` and `lobby()` |
 | Goals and suggested moves | `goals()` and `moves()` |
 | Enemy pace by difficulty | `endTurn()` and `NERVE` |
