@@ -56,6 +56,18 @@ On phones and tablets an on-screen controller appears in battle, with the same b
 
 It can be turned off in the pause menu.
 
+## Playing with a friend
+
+Play at https://patricknavarre.github.io/CommandAndDescend/. Nobody needs an account.
+
+1. Press **Play with a friend**, then **Open a room**.
+2. Send the invite link. It opens straight into your room. Your friend can also type in the five character code.
+3. Pick the war, both press **Ready**, and either of you starts the battle.
+
+Both sides get equal armies and gear, and each player sees their own side in blue. The battle keeps running while a menu is open. Two people fit in a room, and it closes when the person who opened it leaves.
+
+The players' browsers connect directly to each other with WebRTC, so each can technically see the other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some work and school networks block this kind of connection. Your friend hears the sounds in `sfx`, not ones you dropped into your own browser.
+
 ## Winning a campaign
 
 1. **Expand.** Take the weak grey territories around you. Hills and dry steppe give the steel and fuel that build tanks.
@@ -93,6 +105,7 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Synthesised placeholders | `const FX` and `sfx()` |
 | On-screen controller and gestures | `readTouch` and `tpShow` |
 | Surface textures | `const SURF` |
+| Two player battles | the `Two players` section: `sendWorld()`, `readWorld()`, `onMsg()` and `lobby()` |
 | Goals and suggested moves | `goals()` and `moves()` |
 | Enemy pace by difficulty | `endTurn()` and `NERVE` |
 | Campaign map and cities | `const ROWS` and `CITY` |
