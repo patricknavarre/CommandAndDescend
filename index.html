@@ -969,8 +969,8 @@ function meHover(u,dt,z,slow){const dr=u.k.kind=='drone',inv=opt.inv?-1:1,sp=u.k
   const s=Math.sin(u.ay),c=Math.cos(u.ay),tilt=dr?u.ap:0,cp=Math.cos(tilt),up=(ctl.jump?1:0)-(ctl.down?1:0);hoverMove(u,(-s*cp*ctl.my+c*ctl.mx*.75)*sp,Math.sin(tilt)*ctl.my*sp+up*sp*.55,(-c*cp*ctl.my-s*ctl.mx*.75)*sp,dr?3:1.7,dt);
   const d=V(0,0,-1).applyEuler(new THREE.Euler(u.ap,u.ay,0,'YXZ'));
   if(dr){if(ctl.fire&&u.armT>.5||touching(u)){ram(u);return}u.armT=(u.armT||0)+dt;if(ctl.alt&&u.cd2<=0){u.cd2=u.k.altCd;fire(u,'bomb',u.p.clone().add(V(0,-.5,0)),u.v);rumble(.4,90)}return}
-  if(ctl.fire&&u.cd<=0){u.cd=.07;fire(u,'cannon',u.p.clone().addScaledVector(d,3.4).add(V(0,-.6,0)),d,.008);rumble(.18,50);kick=.25}
-  if(ctl.alt&&u.cd2<=0){u.cd2=u.k.altCd;u.gs=-(u.gs||1);fire(u,'rocket',u.p.clone().add(V(c*1.35*u.gs,-.3,-s*1.35*u.gs)).addScaledVector(d,2.5),d.clone().multiplyScalar(110).add(V(-c*1.35*u.gs,.5,s*1.35*u.gs)).normalize());rumble(.6,130)}}
+  if(ctl.fire&&u.cd<=0){u.cd=.07;const f=u.p.clone().addScaledVector(d,3.4).add(V(0,-.6,0));fire(u,'cannon',f,aimed(u,f,d),.008);rumble(.18,50);kick=.25}
+  if(ctl.alt&&u.cd2<=0){u.cd2=u.k.altCd;u.gs=-(u.gs||1);const f=u.p.clone().add(V(c*1.35*u.gs,-.3,-s*1.35*u.gs)).addScaledVector(d,2.5);fire(u,'rocket',f,aimed(u,f,d.clone().multiplyScalar(110).add(V(-c*1.35*u.gs,.5,s*1.35*u.gs)).normalize()));rumble(.6,130)}}
 function fly(u,yr,sp,dt){u.yaw+=yr*dt;u.roll+=clamp(yr*1.05-u.roll,-2.2*dt,2.2*dt);u.spd+=clamp(sp-u.spd,-14*dt,14*dt);const c=Math.cos(u.pitch);u.v.set(-Math.sin(u.yaw)*c,Math.sin(u.pitch),-Math.cos(u.yaw)*c).multiplyScalar(u.spd);u.p.addScaledVector(u.v,dt);
   let fl=H(u.p.x,u.p.z)+5;for(const b of bld)if(Math.abs(u.p.x-b.x)<b.w+4&&Math.abs(u.p.z-b.z)<b.d+4)fl=Math.max(fl,b.top+4);if(u.p.y<fl){u.p.y=fl;u.pitch=Math.max(u.pitch,.12)}if(u.p.y>130){u.p.y=130;u.pitch=Math.min(u.pitch,0)}}
 function pose(u,dt){const g=u.g;g.position.copy(u.p);g.rotation.y=u.yaw;
@@ -992,6 +992,12 @@ function leave(){snd('all_ui_ascend',{bus:'ui',rate:0});const u=me;release();if(
 function toCmd(){startBlend();show('fp',0);show('cmd',1);hints();if(document.pointerLockElement)document.exitPointerLock()}
 function dropInto(type){const from=me?me.p:V(C.x,0,C.z);let c=alive(0,type).filter(u=>u!=me);const s=c.filter(u=>sel.has(u));if(s.length&&!me)c=s;c.sort((a,b)=>flat(a.p,from)-flat(b.p,from));if(c[0])enter(c[0]);else if(!(me&&me.type==type))toast(`No ${st(type,0).name.toLowerCase()} available. Reinforce from command view.`)}
 function aimSlow(){if(!usePad&&!touch)return 1;const f=V(0,0,-1).applyQuaternion(cam.quaternion);for(const o of units)if(o.side==1&&!o.dead&&o.type!='hq'){tmp.copy(o.p);tmp.y+=o.k.cy;tmp.sub(cam.position);const d=tmp.length();if(d<160&&tmp.divideScalar(d).dot(f)>1-Math.max(.0006,.8*(o.k.r/d)**2))return .45}return 1}
+// In third person the camera sits above and behind, so the shot is aimed at the point under the crosshair
+function crossPoint(u){const d=V(0,0,-1).applyEuler(new THREE.Euler(clamp(u.ap,-1,.6)-.08,u.ay,0,'YXZ')),o=cam.position,t0=o.distanceTo(u.p)*.8+2;let end=300;
+  for(const e of units){if(e.dead||e.side==u.side)continue;const x=e.p.x-o.x,y=e.p.y+e.k.cy-o.y,z=e.p.z-o.z,t=x*d.x+y*d.y+z*d.z;if(t<t0||t>end)continue;if(x*x+y*y+z*z-t*t<e.k.r*e.k.r)end=t}
+  for(let t=t0;t<end;t+=t<60?.4:1.2){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<H(x,z)||bld.some(b=>y<b.top&&Math.abs(x-b.x)<b.w&&Math.abs(z-b.z)<b.d)){end=t;break}}
+  return V(o.x+d.x*end,o.y+d.y*end,o.z+d.z*end)}
+const aimed=(u,from,d)=>{if(!thirdP||blend<1)return d;const q=crossPoint(u).sub(from);return q.length()<3?d:q.normalize()};
 function stepMe(u,dt){
   const z=1-zoomA*.6,slow=aimSlow();zoomA+=clamp(ctl.zoom-zoomA,-6*dt,6*dt);
   if(u.k.hover){meHover(u,dt,z,slow);return}
@@ -1000,19 +1006,19 @@ function stepMe(u,dt){
     let turn=yr;if(Math.abs(u.p.x)>HALF+60||Math.abs(u.p.z)>HALF+60){const da=wrap(yawTo(-u.p.x,-u.p.z)-u.yaw);if(Math.abs(da)>.5){turn=Math.sign(da)*1.2;toast('Turning back to the battle',.4)}}
     fly(u,turn,u.k.speed*(.6+throttle*.75+(ctl.run?.35:0))*(tech[0].wings?1.15:1),dt);u.ay=u.yaw;u.ap=u.pitch;
     const d=V(0,0,-1).applyEuler(new THREE.Euler(u.pitch,u.yaw,0,'YXZ'));
-    if(ctl.fire&&u.cd<=0){u.cd=.075;const side=V(Math.cos(u.yaw),0,-Math.sin(u.yaw)).multiplyScalar((u.gs=-(u.gs||1))*1.6);fire(u,'cannon',u.p.clone().add(side).addScaledVector(d,3),d.clone().multiplyScalar(160).sub(side).normalize(),.006);rumble(.18,50);kick=.25}
+    if(ctl.fire&&u.cd<=0){u.cd=.075;const side=V(Math.cos(u.yaw),0,-Math.sin(u.yaw)).multiplyScalar((u.gs=-(u.gs||1))*1.6);const f=u.p.clone().add(side).addScaledVector(d,3);fire(u,'cannon',f,aimed(u,f,d.clone().multiplyScalar(160).sub(side).normalize()),.006);rumble(.18,50);kick=.25}
     if(ctl.alt&&u.cd2<=0){u.cd2=u.k.altCd;fire(u,'bomb',u.p.clone().add(V(0,-1.4,0)),u.v);rumble(.5,120)}return}
   u.ay+=ctl.lx*z*slow;u.ap=clamp(u.ap+ctl.ly*z*slow,u.type=='tank'?-.25:-1.4,u.type=='tank'?.5:1.4);
   if(u.type=='tank'){u.yaw-=ctl.mx*1.15*dt*(ctl.my<-.1?-1:1);const s=ctl.my*(ctl.my<0?u.k.speed*.65:u.k.speed*(ctl.run?1.35:1));u.spd+=clamp(s-u.spd,-13*dt,7*dt);u.v.set(-Math.sin(u.yaw)*u.spd,0,-Math.cos(u.yaw)*u.spd);
-    u.ty+=clamp(wrap(u.ay-u.ty),-1.7*dt,1.7*dt);const cp=Math.cos(u.ap),d=V(-Math.sin(u.ty)*cp,Math.sin(u.ap),-Math.cos(u.ty)*cp);
+    const tp_=thirdP&&blend>=1,mz=tp_?muzzle(u):null,cr=tp_?crossPoint(u):null,near3=cr&&cr.distanceTo(mz)>4,q=near3?cr.clone().sub(mz):null,want=q?yawTo(q.x,q.z):u.ay,el=q?clamp(Math.asin(q.y/q.length()),-.35,.6):u.ap;u.aimR=q?q.length():0;u.ty+=clamp(wrap(want-u.ty),-1.7*dt,1.7*dt);const cp=Math.cos(el),d=V(-Math.sin(u.ty)*cp,Math.sin(el),-Math.cos(u.ty)*cp);u.aimD=d;
     if(ctl.fire){if(u.cd2<=0){u.cd2=u.k.reload;fire(u,'shell',muzzle(u),d);u.recoil=1;const hv=u.k.reload>1;kick=hv?1.6:.5;shake=Math.max(shake,hv?.5:.12);rumble(hv?1:.4,hv?260:80)}}
     if(ctl.alt&&u.cd<=0){u.cd=.085;fire(u,'mg',muzzle(u),d,.008);rumble(.15,50)}}
   else{const run=ctl.run&&ctl.my>.3&&!ctl.zoom&&!ctl.fire,sp=u.k.speed*(run?1.65:ctl.zoom?.5:1),s=Math.sin(u.ay),c=Math.cos(u.ay);const tx=(-s*ctl.my+c*ctl.mx)*sp,tz=(-c*ctl.my-s*ctl.mx)*sp,k=Math.min(1,dt*(u.air?2:11));u.v.x+=(tx-u.v.x)*k;u.v.z+=(tz-u.v.z)*k;u.yaw=u.ay;u.spd=Math.hypot(u.v.x,u.v.z);if(ctl.jump&&!u.air){u.vy=6;u.air=true;snd('all_jump_land',{vol:.5})}
     if(u.hit>5)u.hp=Math.min(u.max,u.hp+dt*9);
     const d=V(0,0,-1).applyEuler(new THREE.Euler(u.ap,u.ay,0,'YXZ')),from=V(u.p.x,u.p.y+1.62,u.p.z);
     if(u.rel>0){u.rel-=dt;if(u.rel<=0)u.ammo=u.k.mag}else if((ctl.reload&&u.ammo<u.k.mag)||u.ammo<=0){u.rel=u.k.rel;snd(N(0,'rifle_reload'),{syn:'dry',vol:.75,rate:.01})}
-    else if(ctl.fire&&u.cd<=0){u.cd=u.k.rate;u.ammo--;fire(u,'rifle',from.addScaledVector(d,.8),d,zoomA>.6?.003:.014+u.spd*.0015);const kb=u.k.rate>.15?2.6:1;u.recoil=1;shotVM();if(!era[0])snd('ww1_rifle_bolt',{delay:.22,vol:.7});if(!u.ammo)snd(N(0,'rifle_ping'),{delay:.04,vol:.8});snd('all_casing_land',{delay:.45,vol:.3,gap:.09});u.ap+=.0045*kb;u.ay+=rnd(.003);kick=.5*Math.min(2,kb);rumble(.28*Math.min(2.4,kb),60*kb)}
-    if(ctl.alt&&u.cd2<=0){u.cd2=5;fire(u,'rocket',V(u.p.x,u.p.y+1.6,u.p.z).addScaledVector(d,1),d);kick=1.5;rumble(.8,200)}}
+    else if(ctl.fire&&u.cd<=0){u.cd=u.k.rate;u.ammo--;from.addScaledVector(d,.8);fire(u,'rifle',from,aimed(u,from,d),zoomA>.6?.003:.014+u.spd*.0015);const kb=u.k.rate>.15?2.6:1;u.recoil=1;shotVM();if(!era[0])snd('ww1_rifle_bolt',{delay:.22,vol:.7});if(!u.ammo)snd(N(0,'rifle_ping'),{delay:.04,vol:.8});snd('all_casing_land',{delay:.45,vol:.3,gap:.09});u.ap+=.0045*kb;u.ay+=rnd(.003);kick=.5*Math.min(2,kb);rumble(.28*Math.min(2.4,kb),60*kb)}
+    if(ctl.alt&&u.cd2<=0){u.cd2=5;const f=V(u.p.x,u.p.y+1.6,u.p.z).addScaledVector(d,1);fire(u,'rocket',f,aimed(u,f,d));kick=1.5;rumble(.8,200)}}
 }
 
 /* ========== Cameras ========== */
@@ -1195,7 +1201,7 @@ function hud(dt){tpShow();const x=octx,w=innerWidth,h=innerHeight;x.clearRect(0,
   const cx=w/2,cy=h/2;if(!me&&(usePad||touch)&&deadT<=0){x.strokeStyle=unitAt(cx,cy,36,1)?'#ff7a5e':'#fff';x.beginPath();x.arc(cx,cy,15,0,7);x.moveTo(cx-4,cy);x.lineTo(cx+4,cy);x.moveTo(cx,cy-4);x.lineTo(cx,cy+4);x.stroke()}
   if(me&&blend>=1&&!thirdP||me&&thirdP){const g=me.type=='inf'?6+me.spd*1.3+kick*14:me.type=='tank'?12:16;x.strokeStyle='#fff';x.shadowColor='#000';x.shadowBlur=3;
     if(!(me.type=='inf'&&zoomA>.6)){x.beginPath();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){x.moveTo(cx+a*g,cy+b*g);x.lineTo(cx+a*(g+8),cy+b*(g+8))}if(me.type=='plane'){x.moveTo(cx+30,cy);x.arc(cx,cy,30,0,7)}x.stroke()}if(me.type=='inf'&&zoomA>.6){if(vm.G.optic){x.fillStyle='#ff4a2e';x.beginPath();x.arc(cx,cy,2.4,0,7);x.fill()}}else{x.fillStyle='#fff';x.fillRect(cx-1,cy-1,2,2)}
-    if(me.type=='tank'){const cp=Math.cos(me.ap);pr.set(-Math.sin(me.ty)*cp,Math.sin(me.ap),-Math.cos(me.ty)*cp).multiplyScalar(120).add(cam.position).project(cam);if(pr.z<1){x.strokeStyle=me.cd2>0?'#ff9a82':'#a8f0a0';x.beginPath();x.arc((pr.x+1)/2*w,(1-pr.y)/2*h,9,0,7);x.stroke()}}
+    if(me.type=='tank'){const cp=Math.cos(me.ap);if(thirdP&&me.aimR)pr.copy(me.aimD).multiplyScalar(me.aimR).add(muzzle(me)).project(cam);else pr.set(-Math.sin(me.ty)*cp,Math.sin(me.ap),-Math.cos(me.ty)*cp).multiplyScalar(120).add(cam.position).project(cam);if(pr.z<1){x.strokeStyle=me.cd2>0?'#ff9a82':'#a8f0a0';x.beginPath();x.arc((pr.x+1)/2*w,(1-pr.y)/2*h,9,0,7);x.stroke()}}
     if(me.type=='plane'&&me.k.kind!='heli'){const a=H(me.p.x,me.p.z),t=(me.v.y+Math.sqrt(me.v.y**2+40*Math.max(1,me.p.y-a)))/20;pr.set(me.p.x+me.v.x*t,0,me.p.z+me.v.z*t);pr.y=H(pr.x,pr.z);pr.project(cam);if(pr.z<1){x.strokeStyle=me.cd2>0?'#ffffff66':'#ffd98a';const X=(pr.x+1)/2*w,Y=(1-pr.y)/2*h;x.strokeRect(X-9,Y-9,18,18)}}
     if(hitT>0){x.strokeStyle='#ff6a4a';x.beginPath();for(const[a,b]of[[1,1],[-1,1],[1,-1],[-1,-1]]){x.moveTo(cx+a*7,cy+b*7);x.lineTo(cx+a*15,cy+b*15)}x.stroke()}x.shadowBlur=0;
     $('fphp').style.width=me.hp/me.max*100+'%';txt('fpspeed',me.type=='plane'?`${me.spd*3.6*(me.k.hover?1:2)|0} km/h, ${me.p.y-H(me.p.x,me.p.z)|0} m up`:`${me.spd*3.6|0} km/h`);
@@ -1473,7 +1479,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode=='bat
 let last=0;function frame(dt,draw=true){input(dt);const live=mode=='battle'&&!paused||mode=='title';if(live&&!(vs&&B.hold)){let q=dt;while(q>1e-4){step(Math.min(q,.05));q-=.05;ctl.lx=ctl.ly=0}}if(live||mode=='result'){camera(dt);cam.updateMatrixWorld();drawPuffs(dt)}hud(dt);engine();scape(dt,live);wind.value+=dt;if(draw&&mode!='map')post.render()}
 function loop(t){const ms=t-last,dt=clamp(ms/1000,.001,vs?.25:.05);last=t;lastF=performance.now();if(mode!='map'&&ms<400)adapt(ms);frame(dt);requestAnimationFrame(loop)}
 document.querySelectorAll('.pad').forEach(e=>e.classList.add('hide'));
-window.poseX=u=>poseMan(u,1/30);window.dev={L,NT,openRoom,joinRoom,get vs(){return vs},gpuName,perfLine,moves,doMove,goals,ended,needed,cam,TP,CAT,LIB,heard,importSounds,parseName,has,snd,held_,lastN,openLab:()=>labFrom(()=>{}),opt,get AC(){return AC},get touch(){return touch},audio,look(x,y,z,a,b,c,f){cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(a,b,c);cam.fov=f;cam.updateProjectionMatrix();sun.target.position.set(a,b,c);sun.position.copy(sun.target.position).addScaledVector(SUN,200);cam.updateMatrixWorld();post.render()},frame,V,T,get s(){return{mode,me,units,B,G,sel,C,points,blend,usePad,paused,shots}},enter,dropInto,opt,startDemo,battle,leave,startFight,newGame,toMap,endTurn,orderAt,selectAll,setPick:h=>{pick=h}};
+window.poseX=u=>poseMan(u,1/30);window.dev={crossPoint,set third(v){thirdP=v},ctl,L,NT,openRoom,joinRoom,get vs(){return vs},gpuName,perfLine,moves,doMove,goals,ended,needed,cam,TP,CAT,LIB,heard,importSounds,parseName,has,snd,held_,lastN,openLab:()=>labFrom(()=>{}),opt,get AC(){return AC},get touch(){return touch},audio,look(x,y,z,a,b,c,f){cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(a,b,c);cam.fov=f;cam.updateProjectionMatrix();sun.target.position.set(a,b,c);sun.position.copy(sun.target.position).addScaledVector(SUN,200);cam.updateMatrixWorld();post.render()},frame,V,T,get s(){return{mode,me,units,B,G,sel,C,points,blend,usePad,paused,shots}},enter,dropInto,opt,startDemo,battle,leave,startFight,newGame,toMap,endTurn,orderAt,selectAll,setPick:h=>{pick=h}};
 for(const t of TYPES)document.querySelector(`#dpad [data-b="${{inf:14,tank:12,plane:15}[t]}"]`).innerHTML=sym(t);
 if(matchMedia('(pointer:coarse)').matches){sun.shadow.mapSize.setScalar(1024);setTouch(true)}
 findSounds();mySounds();
