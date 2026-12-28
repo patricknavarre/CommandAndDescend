@@ -62,6 +62,13 @@ Teal houses can be entered. They have two floors, a balcony and a flat roof with
 
 Each house has a med kit that restores full health and comes back after 45 seconds. A green cross marks it when you are close.
 
+## Selecting groups and going prone
+
+- **Groups on the controller:** hold ✕ to grow a circle and sweep it over your troops. Tap ✕ twice on a unit for every unit of that kind in view. L1 selects everyone, and holding L2 adds to what you have.
+- **Groups with the mouse:** drag a box, or double click a unit for every one of that kind in view. Shift adds.
+- **Prone:** press R3 or ○, or C on the keyboard. You are harder to spot and hit, your aim is steadier, and you crawl. Jumping or sprinting gets you up.
+- **Camera:** press the touchpad button, or V on the keyboard.
+
 ## Playing with a friend
 
 Play at https://patricknavarre.github.io/CommandAndDescend/. Nobody needs an account.
@@ -85,7 +92,7 @@ The number on a territory is its army's strength: infantry count 1, armor 3, air
 
 ## Sound
 
-The game asks for 224 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 225 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
