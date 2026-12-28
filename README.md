@@ -125,6 +125,25 @@ The players' browsers connect directly to each other with WebRTC, so each can te
 
 The number on a territory is its army's strength: infantry count 1, armor 3, aircraft 4. A red **!** means the enemy can take that territory next turn. The **Plan** panel lists your best moves, and tapping one does it.
 
+## The Iraq campaign
+
+Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian border to Baghdad. Five places on the map are named battles with their own battlefields:
+
+| Battle | When | The ground |
+|---|---|---|
+| Haditha Dam | April 2003 | The road across the top, the powerhouse, the spillway and a village below |
+| Al Asad | April 2003 | Runway, aircraft shelters, control tower and fuel tanks |
+| Ramadi | 2006 | City streets, the Government Center and two outposts by the river |
+| Fallujah | November and December 2004 | The cloverleaf outside the city, then the city itself |
+| Baghdad | April 2003 | The avenue to the government district |
+
+- The order follows the river, not the calendar. Fallujah and Ramadi can go either way round, and Baghdad opens once you hold the other four.
+- Garrisons hold their ground until you attack. The army in Baghdad moves, so guard H1 Airfield.
+- At Fallujah you can drive or walk over and under the overpasses. The position underneath has a med kit and grenades.
+- To play one on its own, choose Iraq and press **Fight a battle now**.
+
+These are battlefields built around real places, not exact copies. Force sizes are set for play. The real Al Asad was almost undefended.
+
 ## Sound
 
 The game asks for 232 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
@@ -132,6 +151,7 @@ The game asks for 232 sounds by name. Any that isn't recorded yet uses a generat
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
 - **Ship a sound:** put your masters in a `masters` folder and run `node tools/sounds.mjs`. It converts one-shots to MP3 and loops to FLAC, puts them in `sfx`, and updates `sfx/sounds.json`, which the game reads. It needs Node and ffmpeg. The `masters` folder stays out of the repository.
+- **Title theme:** `sfx/all_music_title_01.mp3` ("Frontline Assault" by backroomsociety) loops on the main menu only.
 - **Automatic guns** can be single shots, or a loop with an ending: `gulf_air_guns_loop_01.wav` plus `gulf_air_guns_tail_01.wav`.
 - **Levels:** set them in the Sound lab, press **Copy levels**, and paste them into `mix` in `sfx/sounds.json`.
 
@@ -144,6 +164,7 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Unit stats and weapons | `const T` and `const W` |
 | Eras, gear and landscapes | `const ERAS` |
 | Difficulty | `const DIFF` |
+| The Iraq map and its battlefields | `const IRAQ` and `const BATTLES` |
 | Resources, yields and costs | `const RES`, `YIELD`, `SITE` and `COST` |
 | Weapon models | `function weapon` |
 | Soldier models and animation | `function soldierGeo` and `poseMan` |
