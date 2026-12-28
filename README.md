@@ -64,7 +64,7 @@ Play at https://patricknavarre.github.io/CommandAndDescend/. Nobody needs an acc
 2. Send the invite link. It opens straight into your room. Your friend can also type in the five character code.
 3. Pick the war, both press **Ready**, and either of you starts the battle.
 
-Both sides get equal armies and gear, and each player sees their own side in blue. The battle keeps running while a menu is open. Two people fit in a room, and it closes when the person who opened it leaves.
+Whoever opens the room is Blue and the friend is Red, on both screens, with equal armies and gear. A gold marker with their name shows which unit the other player is driving. The battle keeps running while a menu is open. Two people fit in a room, and it closes when the person who opened it leaves.
 
 The players' browsers connect directly to each other with WebRTC, so each can technically see the other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some networks and browsers block this kind of connection, and then the game needs a relay to pass the traffic on. Put the address of one in `relay.json`, as `{"url": "..."}`, where the address returns a list of ICE servers. A [Metered](https://www.metered.ca/tools/openrelay/) TURN credential address works. Use only the credential's own API key there, never the account's secret key, because the file is public. Your friend hears the sounds in `sfx`, not ones you dropped into your own browser.
 
