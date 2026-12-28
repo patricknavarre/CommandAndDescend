@@ -42,6 +42,7 @@ The full list is under **Controls** on the title screen.
 | Take control, or return to command | △ | Tab |
 | Fire / aim | R2 / L2 | Left click / right click |
 | Secondary weapon | R1 | F |
+| Grenade (infantry) | Hold L1, then R2 | Hold G, then click |
 | Climb / descend (helicopter, drone) | ✕ / ○ | Space / C |
 | Pause | Options | Esc |
 
@@ -61,6 +62,14 @@ It can be turned off in the pause menu.
 Teal houses can be entered. They have two floors, a balcony and a flat roof with a low wall for cover. The stairs are at the back. Windows and doors let bullets through; walls and floors stop them. In the command view, select infantry and send them to a teal house, and up to six take the roof and balcony. The computer's soldiers use houses too.
 
 Each house has a med kit that restores full health and comes back after 45 seconds. A green cross marks it when you are close.
+
+## Grenades
+
+Every infantryman carries three, and so does the enemy. An ammunition box on the other floor from the med kit refills you to three, and comes back after 45 seconds.
+
+- **Throw:** hold L1 (or G) to bring one up. Dots show the path and a ring shows where it stops. Fire throws it, and letting go puts it away. On a touch screen, L1 stays on until you throw or tap it again.
+- **Fuse:** it goes off three seconds after the throw, and bounces and rolls until then, so you can throw it around a corner.
+- **Warning:** a flashing marker shows which way an enemy grenade is when one lands close. Move.
 
 ## Selecting groups and going prone
 
@@ -118,7 +127,7 @@ The number on a territory is its army's strength: infantry count 1, armor 3, air
 
 ## Sound
 
-The game asks for 228 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 232 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
@@ -139,6 +148,7 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Weapon models | `function weapon` |
 | Soldier models and animation | `function soldierGeo` and `poseMan` |
 | The tank's driving, gunnery and interior | `function stepTank`, `buildCab` and `drawSight` |
+| Grenades and ammunition boxes | `function flyNade`, `myNade` and `aiNade` |
 | Running people over | `function runOver` |
 | Every sound's name | `const CAT` |
 | When each sound plays | `fireSound`, `scape` and calls to `snd()` |
