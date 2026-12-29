@@ -122,7 +122,7 @@ Play at https://patricknavarre.github.io/CommandAndDescend/. Nobody needs an acc
 2. Send the invite link. It opens straight into your room. Your friend can also type in the five character code.
 3. Pick how you fight and the war, both press **Ready**, and either of you starts the battle.
 
-**Together, against the computer:** you are both Blue and share one army and one stock of supplies. Pick the difficulty, and in the Iraq war one of the five real battlefields if you like. Take over any unit your friend isn't driving. While one of you commands from above, the troops follow orders. When you are both in first person, your staff leads the rest. You win and lose together. If your friend drops out, whoever opened the room can fight on.
+**Together, against the computer:** you are both Blue and share one army and one stock of supplies. Pick the difficulty, and in the Iraq war one of the real battlefields if you like. Take over any unit your friend isn't driving. While one of you commands from above, the troops follow orders. When you are both in first person, your staff leads the rest. You win and lose together. If your friend drops out, whoever opened the room can fight on.
 
 **Against each other:** whoever opens the room is Blue and the friend is Red, on both screens, with equal armies and gear. A gold marker with their name shows which unit the other player is driving. The battle keeps running while a menu is open. Two people fit in a room, and it closes when the person who opened it leaves.
 
@@ -154,11 +154,20 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - At Fallujah you can drive or walk over and under the overpasses. The position underneath has a med kit and grenades.
 - To play one on its own, choose Iraq and press **Fight a battle now**.
 
+### Night mission: Karma
+
+Karma sits next to Fallujah on the map. It is optional and takes two night battles: the palm groves along the Euphrates, then the town. Win the first and you can press on the same night or wait for more troops.
+
+- **Night vision goggles** start on. Press **Create** on the controller, **N** on the keyboard or **Goggles** on a phone to switch them.
+- With goggles on you see the laser on your own rifle and on your squad's.
+- Enemies have no goggles. They see soldiers at half their usual range until the soldier fires.
+- **The mosque is open.** Go in, take the door in the east wall and climb the minaret to the gallery at the top. You can fire in every direction over the low wall. An enemy lookout is already up there.
+
 These are battlefields built around real places, not exact copies. Force sizes are set for play. The real Al Asad was almost undefended.
 
 ## Sound
 
-The game asks for 253 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 254 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
@@ -168,6 +177,7 @@ The game asks for 253 sounds by name. Any that isn't recorded yet uses a generat
 - **Wind** has a slot in every era, for example `oif_wind_ambience_01.wav`. It plays under the whole battle on top of the era's bed. Send any steady recording of 20 seconds or more: the game blends the end into the start, so it needs no loop point.
 - **Era beds** (`oif_amb_bed_loop_01.wav`) are blended at the loop point the same way, so a fade at either end is fine.
 - **Radio chatter** can be short clips (2 to 6 s, fired at random) or one long recording, which plays through once and then rests.
+- **Bullets passing by** (`all_bullet_by`) play only for rounds that pass within 1.3 m of your own head while you are on foot. The distance is `WHIZ` in `index.html`.
 - **Automatic guns** can be single shots, or a loop with an ending: `gulf_air_guns_loop_01.wav` plus `gulf_air_guns_tail_01.wav`.
 - **Levels:** set them in the Sound lab, press **Copy levels**, and paste them into `mix` in `sfx/sounds.json`.
 
