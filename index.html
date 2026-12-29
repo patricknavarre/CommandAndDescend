@@ -434,7 +434,7 @@ oef_enemy_rpg_fly_loop|RPG: in flight|s|3
 oef_enemy_truck_loop|Gun truck: engine|s|2
 oef_enemy_truck_gun|Gun truck: main gun|p|3
 oef_radio_chatter|Radio chatter|s|8
-oif_music_campaign|Iraq campaign map music|s|1
+oif_music_campaign|Iraq campaign map music, played in order|s|2
 oif_sniper_fire_close|Sniper rifle: fire, close|p|4
 oif_sniper_fire_far|Sniper rifle: fire, distant|s|3
 oif_rifle_fire_close|Assault rifle: fire, close|p|8
@@ -535,10 +535,10 @@ function snd(name,o={}){if(!CAT.has(name)&&!CAT.has(name.replace(/_(loop|tail)$/
   const e=LIB.get(name);let t=o.take?live.find(x=>x.n==o.take)||live[0]:null;if(!t){e.bag=(e.bag||[]).filter(x=>live.includes(x));if(!e.bag.length)e.bag=live.filter(x=>x!=e.last||live.length==1).sort(()=>Math.random()-.5);t=e.last=e.bag.pop()}
   if(t.el){const a=new Audio(t.src);a.volume=clamp(g*opt.vol,0,1);a.play().catch(()=>{});return true}
   const b=AC.createBufferSource(),G_=AC.createGain(),lp=AC.createBiquadFilter(),sp=AC.createStereoPanner(),r=o.rate??.03;b.buffer=t.buf;b.playbackRate.value=1+(Math.random()*2-1)*r;G_.gain.value=g;lp.frequency.value=s.cut;sp.pan.value=s.pan;b.connect(lp).connect(G_).connect(sp).connect(bus[o.bus||'fx']);voices++;b.onended=()=>{voices--;sp.disconnect()};b.start(now+s.delay+(o.delay||0),t.at||0);return true}
-// A sound held for as long as it is asked for every frame; it fades out once nobody asks
-const held_=new Map();let tick=0;
+// A sound held for as long as it is asked for every frame; it fades out once nobody asks. With seq, the takes play one after another in number order, then start over
+const held_=new Map(),seqAt=new Map();let tick=0;
 function sustain(id,name,o={}){if(!CAT.has(name)&&!CAT.has(name.replace(/_loop$/,'')))return false;let v=held_.get(id);if(v&&v.name!=name){v.g.gain.setTargetAtTime(0,AC.currentTime,.08);v.b.stop(AC.currentTime+.5);held_.delete(id);v=null}const vol=(o.vol??1)*level(name);if(vol>.02)heard.add(name);if(!v&&vol>.02&&!lab)trace(name);
-  const all=takesOf(name);if(!all.length||!AC)return false;if(!v){if(vol<.02)return true;const live=all.filter(t=>t.buf);if(!live.length){all.forEach(decode);return all.some(t=>!t.bad)}const t=live[Math.random()*live.length|0],b=AC.createBufferSource(),g=AC.createGain(),lp=AC.createBiquadFilter(),sp=AC.createStereoPanner();b.buffer=t.buf;b.loop=true;g.gain.value=0;b.connect(lp).connect(g).connect(sp).connect(bus[o.bus||'fx']);b.start(0,o.top?0:Math.random()*t.buf.duration);v={name,b,g,lp,sp};held_.set(id,v)}
+  const all=takesOf(name);if(!all.length||!AC)return false;if(!v){if(vol<.02)return true;const live=all.filter(t=>t.buf);if(!live.length){all.forEach(decode);return all.some(t=>!t.bad)}const q=o.seq?all.filter(t=>!t.bad).sort((a,b)=>a.n-b.n):[],list=q.length>1,after=seqAt.get(id),t=list?q.find(t=>t.n>after)||q[0]:live[Math.random()*live.length|0];if(!t.buf){decode(t);return true}const b=AC.createBufferSource(),g=AC.createGain(),lp=AC.createBiquadFilter(),sp=AC.createStereoPanner();b.buffer=t.buf;b.loop=!list;g.gain.value=list&&after!=null?(o.vol??1)*level(name):0;seqAt.delete(id);b.connect(lp).connect(g).connect(sp).connect(bus[o.bus||'fx']);b.start(0,o.top?0:Math.random()*t.buf.duration);v={name,b,g,lp,sp,n:t.n};held_.set(id,v);if(list){const me_=v;b.onended=()=>{if(held_.get(id)==me_){held_.delete(id);seqAt.set(id,t.n)}}}}
   v.tick=tick;const s=place(o.p,o.reach),n=AC.currentTime,k=o.fade||.06;let dop=1;if(o.p){if(v.d!=null&&o.dt){v.vr=lerp(v.vr||0,(s.d-v.d)/o.dt,.25);dop=clamp(343/(343+v.vr),.72,1.4)}v.d=s.d}v.g.gain.setTargetAtTime(s.g*vol,n,k);v.lp.frequency.setTargetAtTime(s.cut,n,.05);v.sp.pan.setTargetAtTime(s.pan,n,.05);v.b.playbackRate.setTargetAtTime((o.rate||1)*dop,n,.06);return true}
 function reap(){for(const[id,v]of held_)if(v.tick!=tick){held_.delete(id);const n=AC.currentTime;v.g.gain.setTargetAtTime(0,n,v.name.includes('music')||v.name.includes('amb_bed')?.5:.07);v.b.stop(n+(v.name.includes('music')||v.name.includes('amb_bed')?3:.5))}tick++}
 // The trigger list names each sound as the game asks for it, so you know which file to make next
@@ -576,7 +576,7 @@ function stepSound(u){const mine=u==me;if(!mine&&u.p.distanceTo(cam.position)>38
 const AMBS={ww1:['amb_barrage','whistle'],ww2:['amb_siren'],korea:['amb_bugle'],viet:['amb_helicopters'],gulf:['radio_chatter'],oef:['radio_chatter'],oif:['radio_chatter'],ukr:['amb_artillery','incoming_shell']};
 const around=(d,y=8)=>{const a=Math.random()*6.283;return V(cam.position.x+Math.sin(a)*d,cam.position.y+y,cam.position.z+Math.cos(a)*d)};
 function scape(dt,live){drawTrace(dt);if(!AC)return;const t=theme(),near_=l=>l.map(u=>[u.p.distanceTo(cam.position),u]).sort((a,b)=>a[0]-b[0]);heat=Math.max(0,heat-dt*.22);
-  if(mode=='title')sustain('mus','all_music_title',{bus:'mus',fade:.6,top:1});else if(mode=='map')sustain('mus',iraq()?'oif_music_campaign':'all_music_campaign',{bus:'mus',fade:.8,top:1});
+  if(mode=='title')sustain('mus','all_music_title',{bus:'mus',fade:.6,top:1});else if(mode=='map')sustain('mus',iraq()?'oif_music_campaign':'all_music_campaign',{bus:'mus',fade:.8,top:1,seq:1});
   const bed=mode=='battle'||mode=='result',bedOn=bed&&sustain('amb',t+'_amb_bed_loop',{bus:'amb',vol:(1-heat*(t=='viet'?.6:.25))*(paused?.4:1),fade:.4});windG.gain.setTargetAtTime(bed&&!bedOn?.05:0,AC.currentTime,.4);
   if(live&&mode=='battle'){
     // Vehicles: engine, running gear and turret for the ones close enough to matter

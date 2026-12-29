@@ -164,7 +164,7 @@ The game asks for 245 sounds by name. Any that isn't recorded yet uses a generat
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
 - **Ship a sound:** put your masters in a `masters` folder and run `node tools/sounds.mjs`. It converts one-shots to MP3 and loops to FLAC, puts them in `sfx`, and updates `sfx/sounds.json`, which the game reads. It needs Node and ffmpeg. The `masters` folder stays out of the repository.
 - **Title theme:** `sfx/all_music_title_01.mp3` ("Frontline Assault" by backroomsociety) loops on the main menu only.
-- **Iraq campaign map:** `sfx/oif_music_campaign_01.mp3` ("Descent into the Night" by backroomsociety) loops on the Iraq campaign map only, not in battles. Other campaigns' maps use `all_music_campaign`, which isn't recorded yet.
+- **Iraq campaign map:** `sfx/oif_music_campaign_01.mp3` ("Descent into the Night") and then `_02` ("Descent into the Night Again"), both by backroomsociety, play in turn on the Iraq campaign map only, not in battles. Add `_03` and so on to extend the list. Other campaigns' maps use `all_music_campaign`, which isn't recorded yet.
 - **Automatic guns** can be single shots, or a loop with an ending: `gulf_air_guns_loop_01.wav` plus `gulf_air_guns_tail_01.wav`.
 - **Levels:** set them in the Sound lab, press **Copy levels**, and paste them into `mix` in `sfx/sounds.json`.
 
