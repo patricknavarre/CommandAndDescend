@@ -151,6 +151,7 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 
 - The order follows the river, not the calendar. Fallujah and Ramadi can go either way round, and Baghdad opens once you hold the other four.
 - Garrisons hold their ground until you attack. The army in Baghdad moves, so guard H1 Airfield.
+- If H1 Airfield falls, your base moves to your strongest city and the campaign goes on. You lose only when you have no territory left.
 - At Fallujah you can drive or walk over and under the overpasses. The position underneath has a med kit and grenades.
 - To play one on its own, choose Iraq and press **Fight a battle now**.
 
