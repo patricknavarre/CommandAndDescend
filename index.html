@@ -315,6 +315,7 @@ ww1_air_flyby|Biplane: fly-by|s|3
 ww1_air_guns|Biplane: twin guns|p|4
 ww1_air_bomb_fall|Biplane: small bomb falling|p|3
 ww1_amb_bed_loop|Trench bed|p|2
+ww1_wind_ambience|Wind over the trenches|s|1
 ww1_voice_orders|Orders and shouts|s|8
 ww1_amb_barrage|Distant barrage|s|5
 ww1_whistle|Officer whistle|s|3
@@ -337,6 +338,7 @@ ww2_air_flyby|Fighter plane: fly-by|s|4
 ww2_air_guns|Fighter plane: wing guns|p|4
 ww2_air_bomb_fall|Fighter plane: bomb falling|p|3
 ww2_amb_bed_loop|European countryside bed|p|2
+ww2_wind_ambience|Wind over the fields|s|1
 ww2_voice_orders|Orders and shouts|s|8
 ww2_amb_siren|Air raid siren|s|1
 korea_rifle_fire_close|Semi-auto rifle: fire, close|p|6
@@ -358,6 +360,7 @@ korea_air_flyby|Jet fighter: fly-by|s|4
 korea_air_guns|Jet fighter: nose guns|p|4
 korea_air_bomb_fall|Jet fighter: bomb falling|p|3
 korea_amb_bed_loop|Winter hills bed|p|2
+korea_wind_ambience|Winter wind|s|1
 korea_voice_orders|Orders and shouts|s|8
 korea_amb_bugle|Bugle calls|s|3
 viet_sniper_fire_close|Sniper rifle: fire, close|p|4
@@ -381,6 +384,7 @@ viet_air_flyby|Helicopter: fly-by|s|4
 viet_air_guns|Helicopter: door guns|p|4
 viet_air_rocket_fire|Helicopter: rockets|p|4
 viet_amb_bed_loop|Jungle bed|p|3
+viet_wind_ambience|Wind in the trees|s|1
 viet_voice_orders|Orders and shouts|s|8
 viet_amb_helicopters|Distant helicopters|s|3
 viet_foley_brush|Leaves and brush|s|6
@@ -404,6 +408,7 @@ gulf_air_flyby|Strike jet: fly-by|s|4
 gulf_air_guns|Strike jet: cannon|p|4
 gulf_air_bomb_fall|Strike jet: heavy bomb falling|p|3
 gulf_amb_bed_loop|Open desert bed|p|2
+gulf_wind_ambience|Desert wind|s|1
 gulf_voice_orders|Orders and shouts|s|8
 gulf_amb_oilfire_loop|Burning oil well|s|2
 gulf_radio_chatter|Radio chatter|s|8
@@ -426,6 +431,7 @@ oef_air_flyby|Attack helicopter: fly-by|s|4
 oef_air_guns|Attack helicopter: nose cannon|p|4
 oef_air_rocket_fire|Attack helicopter: rockets|p|4
 oef_amb_bed_loop|Mountain valley bed|p|2
+oef_wind_ambience|Mountain wind|s|1
 oef_voice_orders|Orders and shouts|s|10
 oef_enemy_rifle_close|Enemy rifle: fire, close|p|6
 oef_enemy_rifle_far|Enemy rifle: fire, distant|s|4
@@ -455,6 +461,7 @@ oif_air_guns|Attack jet: cannon at the plane|p|4
 oif_air_guns_far|Attack jet: cannon from the ground|s|4
 oif_air_bomb_fall|Attack jet: bomb falling|p|3
 oif_amb_bed_loop|City bed|p|2
+oif_wind_ambience|Wind over the city|s|1
 oif_voice_orders|Orders and shouts|s|10
 oif_enemy_rifle_close|Enemy rifle: fire, close|p|6
 oif_enemy_rifle_far|Enemy rifle: fire, distant|s|4
@@ -484,9 +491,10 @@ ukr_drone_static|Drone: video signal|s|4
 ukr_drone_release|Drone: grenade release|p|2
 ukr_drone_strike|Drone: strike|p|4
 ukr_amb_bed_loop|Trench and treeline bed|p|2
+ukr_wind_ambience|Wind over open fields|s|1
 ukr_voice_orders|Orders and shouts|s|8
 ukr_amb_artillery|Distant artillery|s|6
-ukr_incoming_shell|Incoming shell|s|4`.split('\n').map(l=>{const[n,label,now,takes]=l.split('|');return[n,{label,now,takes:+takes,loop:n.endsWith('_loop')}]}));
+ukr_incoming_shell|Incoming shell|s|4`.split('\n').map(l=>{const[n,label,now,takes]=l.split('|');return[n,{label,now,takes:+takes,loop:/_(loop|wind_ambience)$/.test(n)}]}));
 let AC,master,noise,eng,windG;const bus={};
 const LIB=new Map(),MIX={},KINDS=['flac','wav','ogg','m4a','mp3'];
 // "ww1_rifle_fire_close_01.wav" is take 1 of ww1_rifle_fire_close. Guns may also come as name_loop plus name_tail
@@ -497,7 +505,9 @@ function addSound(file,src,mine){const q=parseName(file);if(!q||!q.known||!q.ok)
 const takesOf=n=>{const e=LIB.get(n);if(!e)return[];const m=e.takes.filter(t=>t.mine);return m.length?m:e.takes},has=n=>takesOf(n).length>0;
 // Where the sound really begins, so silence at the head of a file never delays it. -1 means the file is silent
 function firstSound(b){const c=[...Array(b.numberOfChannels)].map((_,i)=>b.getChannelData(i));let p=0;for(const d of c)for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>p)p=v}if(p<.001)return -1;const m=p*.002;let n=b.length;for(const d of c)for(let i=0;i<n;i++)if(Math.abs(d[i])>m){n=i;break}return Math.max(0,n/b.sampleRate-.002)}
-async function decode(t){if(t.buf||t.bad||t.busy||!AC)return;t.busy=1;try{t.buf=await AC.decodeAudioData(typeof t.src=='string'?await(await fetch(t.src)).arrayBuffer():await t.src.arrayBuffer());t.at=firstSound(t.buf);if(t.at<0){t.buf=null;t.bad=1}}catch{t.bad=1;if(typeof t.src=='string')t.el=1}t.busy=0}
+// Blends the end of a recording into its start, so a loop that was not trimmed to a loop point has no seam
+function seamless(b){const L_=b.length,n=Math.min(1.5*b.sampleRate,L_/4)|0,o=AC.createBuffer(b.numberOfChannels,L_-n,b.sampleRate);for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),q=o.getChannelData(c);q.set(i.subarray(0,L_-n));for(let k=0;k<n;k++){const a=k/n*Math.PI/2;q[k]=i[k]*Math.sin(a)+i[L_-n+k]*Math.cos(a)}}return o}
+async function decode(t){if(t.buf||t.bad||t.busy||!AC)return;t.busy=1;try{t.buf=await AC.decodeAudioData(typeof t.src=='string'?await(await fetch(t.src)).arrayBuffer():await t.src.arrayBuffer());t.at=firstSound(t.buf);if(t.at<0){t.buf=null;t.bad=1}else if(/_wind_ambience/.test(t.file))t.buf=seamless(t.buf)}catch{t.bad=1;if(typeof t.src=='string')t.el=1}t.busy=0}
 const preload=pre=>{for(const[n]of LIB)if(pre.some(p=>n.startsWith(p)))takesOf(n).forEach(decode)};
 const preloadNow=()=>preload(['all_',...new Set(era.map(e=>ERAS[e].id+'_'))]);
 async function findSounds(){let l=['wilhelm.mp3'];try{const j=await(await fetch('sfx/sounds.json',{cache:'no-cache'})).json();l=j.files||l;Object.assign(MIX,j.mix||{})}catch{}
@@ -540,7 +550,7 @@ const held_=new Map(),seqAt=new Map();let tick=0;
 function sustain(id,name,o={}){if(!CAT.has(name)&&!CAT.has(name.replace(/_loop$/,'')))return false;let v=held_.get(id);if(v&&v.name!=name){v.g.gain.setTargetAtTime(0,AC.currentTime,.08);v.b.stop(AC.currentTime+.5);held_.delete(id);v=null}const vol=(o.vol??1)*level(name);if(vol>.02)heard.add(name);if(!v&&vol>.02&&!lab)trace(name);
   const all=takesOf(name);if(!all.length||!AC)return false;if(!v){if(vol<.02)return true;const live=all.filter(t=>t.buf);if(!live.length){all.forEach(decode);return all.some(t=>!t.bad)}const q=o.seq?all.filter(t=>!t.bad).sort((a,b)=>a.n-b.n):[],list=q.length>1,after=seqAt.get(id),t=list?q.find(t=>t.n>after)||q[0]:live[Math.random()*live.length|0];if(!t.buf){decode(t);return true}const b=AC.createBufferSource(),g=AC.createGain(),lp=AC.createBiquadFilter(),sp=AC.createStereoPanner();b.buffer=t.buf;b.loop=!list;g.gain.value=list&&after!=null?(o.vol??1)*level(name):0;seqAt.delete(id);b.connect(lp).connect(g).connect(sp).connect(bus[o.bus||'fx']);b.start(0,o.top?0:Math.random()*t.buf.duration);v={name,b,g,lp,sp,n:t.n};held_.set(id,v);if(list){const me_=v;b.onended=()=>{if(held_.get(id)==me_){held_.delete(id);seqAt.set(id,t.n)}}}}
   v.tick=tick;const s=place(o.p,o.reach),n=AC.currentTime,k=o.fade||.06;let dop=1;if(o.p){if(v.d!=null&&o.dt){v.vr=lerp(v.vr||0,(s.d-v.d)/o.dt,.25);dop=clamp(343/(343+v.vr),.72,1.4)}v.d=s.d}v.g.gain.setTargetAtTime(s.g*vol,n,k);v.lp.frequency.setTargetAtTime(s.cut,n,.05);v.sp.pan.setTargetAtTime(s.pan,n,.05);v.b.playbackRate.setTargetAtTime((o.rate||1)*dop,n,.06);return true}
-function reap(){for(const[id,v]of held_)if(v.tick!=tick){held_.delete(id);const n=AC.currentTime;v.g.gain.setTargetAtTime(0,n,v.name.includes('music')||v.name.includes('amb_bed')?.5:.07);v.b.stop(n+(v.name.includes('music')||v.name.includes('amb_bed')?3:.5))}tick++}
+function reap(){for(const[id,v]of held_)if(v.tick!=tick){held_.delete(id);const n=AC.currentTime;v.g.gain.setTargetAtTime(0,n,v.name.includes('music')||/amb_bed|wind_amb|radio/.test(v.name)?.5:.07);v.b.stop(n+(v.name.includes('music')||/amb_bed|wind_amb|radio/.test(v.name)?3:.5))}tick++}
 // The trigger list names each sound as the game asks for it, so you know which file to make next
 const log_=[];let lab=false;function trace(n){if(!opt.trace)return;const k=log_.find(x=>x.n==n);if(k){k.c++;k.t=7;return}log_.unshift({n,c:1,t:7,s:has(n)?'yours':CAT.get(n)&&CAT.get(n).now=='p'?'placeholder':'silent'});log_.length=Math.min(log_.length,12)}
 let traceKey='';function drawTrace(dt){for(const x of log_)x.t-=dt;while(log_.length&&log_[log_.length-1].t<0)log_.pop();const on=opt.trace&&(mode=='battle'||mode=='map'),k=on?log_.map(x=>x.n+x.c+x.s).join():'';if(k==traceKey)return;traceKey=k;$('trace').innerHTML=on?log_.map(x=>`<div class="${x.s}">${x.n}${x.c>1?` ×${x.c}`:''} <i>${x.s=='yours'?'recorded':x.s}</i></div>`).join(''):''}
@@ -558,7 +568,7 @@ function sfx(n,p){
   if(h0){const o=AC.createOscillator(),e=AC.createGain();o.frequency.setValueAtTime(h0,s);o.frequency.exponentialRampToValueAtTime(h1,s+hs);e.gain.setValueAtTime(hg,s);e.gain.exponentialRampToValueAtTime(.001,s+hs);o.connect(e).connect(out);o.start(s);o.stop(s+hs)}
 }
 /* ---------- What the game asks for, and when ---------- */
-const N=(side,n)=>`${ERAS[era[side]].id}_${n}`,rebels=side=>side==1&&fac(ERAS[era[1]]),theme=()=>ERAS[Math.max(...era)].id,uidOf=u=>u.uid||(u.uid=++uidN);let uidN=0,heat=0,ambT=6,voxT=9,hurtT=0;
+const N=(side,n)=>`${ERAS[era[side]].id}_${n}`,rebels=side=>side==1&&fac(ERAS[era[1]]),theme=()=>ERAS[Math.max(...era)].id,uidOf=u=>u.uid||(u.uid=++uidN);let uidN=0,heat=0,ambT=6,radT=0,voxT=9,hurtT=0;
 const heard=new Set(),FAR={sniper_fire_close:'sniper_fire_far',rifle_fire_close:'rifle_fire_far',enemy_rifle_close:'enemy_rifle_far',tank_main_close:'tank_main_far',air_guns:'air_guns_far'};
 function fireSound(u,w,from,k){const s=u.side,p=u==me?null:from,vol=u==me?.85:1.15;heat=Math.min(1,heat+.12);let n,syn=k.snd;
   if(w=='nade'){snd(grim(s,'throw'),{p,vol,syn,rate:.025});return}
@@ -577,7 +587,9 @@ const AMBS={ww1:['amb_barrage','whistle'],ww2:['amb_siren'],korea:['amb_bugle'],
 const around=(d,y=8)=>{const a=Math.random()*6.283;return V(cam.position.x+Math.sin(a)*d,cam.position.y+y,cam.position.z+Math.cos(a)*d)};
 function scape(dt,live){drawTrace(dt);if(!AC)return;const t=theme(),near_=l=>l.map(u=>[u.p.distanceTo(cam.position),u]).sort((a,b)=>a[0]-b[0]);heat=Math.max(0,heat-dt*.22);
   if(mode=='title')sustain('mus','all_music_title',{bus:'mus',fade:.6,top:1});else if(mode=='map')sustain('mus',iraq()?'oif_music_campaign':'all_music_campaign',{bus:'mus',fade:.8,top:1,seq:1});
-  const bed=mode=='battle'||mode=='result',bedOn=bed&&sustain('amb',t+'_amb_bed_loop',{bus:'amb',vol:(1-heat*(t=='viet'?.6:.25))*(paused?.4:1),fade:.4});windG.gain.setTargetAtTime(bed&&!bedOn?.05:0,AC.currentTime,.4);
+  const bed=mode=='battle'||mode=='result',bedOn=bed&&sustain('amb',t+'_amb_bed_loop',{bus:'amb',vol:(1-heat*(t=='viet'?.6:.25))*(paused?.4:1),fade:.4}),
+    // Wind sits under everything: lower while the shooting is on, muffled indoors and inside a tank, stronger up in an aircraft
+    windOn=bed&&sustain('wind',t+'_wind_ambience',{bus:'amb',vol:.8*(1-heat*.3)*(paused?.4:1)*(me?me.type=='plane'?1.3:inTank()?.3:me.type=='inf'&&inHouse(me.p)>=0?.55:1:1),fade:.7});windG.gain.setTargetAtTime(bed&&!bedOn&&!windOn?.05:0,AC.currentTime,.4);
   if(live&&mode=='battle'){
     // Vehicles: engine, running gear and turret for the ones close enough to matter
     for(const[d,u]of near_(units.filter(u=>!u.dead&&u.type=='tank')).slice(0,5)){if(d>190&&u!=me)continue;const id=uidOf(u),p=u==me?null:u.p,m=clamp(Math.abs(u.spd)/u.k.speed,0,1.35),o=u==me?.6:1,n=q=>N(u.side,q);if(rebels(u.side)){sustain('e'+id,n('enemy_truck_loop'),{p,dt,vol:.55+m*.45,rate:.8+m*.4});continue}
@@ -590,7 +602,9 @@ function scape(dt,live){drawTrace(dt);if(!AC)return;const t=theme(),near_=l=>l.m
     if(fires.length)fires.forEach((f,i)=>sustain('o'+i,'gulf_amb_oilfire_loop',{p:V(...f),reach:40,bus:'amb'}));
     for(const u of units)if(u.gun_){if(AC.currentTime<u.gun_.t)sustain('g'+uidOf(u),u.gun_.n+'_loop',{p:u==me?null:u.p,dt,fade:.012,top:1});else{snd(u.gun_.n+'_tail',{p:u==me?null:u.p});u.gun_=null}}
     if(me){const u=me;if(u.type=='inf'){if((zoomA>.5)!=!!u.aimS){u.aimS=zoomA>.5;snd('all_aim_foley',{vol:.4})}if(u.cd2<=0&&u.cdS>0)snd(N(0,'rocket_ready'),{vol:.6});if(u.hp<u.max*.3)sustain('low','all_voice_lowhealth_loop',{vol:.6})}if(u.k.kind=='drone')sustain('st','ukr_drone_static',{vol:.18+.5*clamp(Math.hypot(u.p.x+195,u.p.z)/420,0,1)});u.cdS=u.cd2;if(u.type=='inf'&&u.rel>0&&ctl.fire&&!u.dryF)snd('all_weapon_dryfire',{syn:'dry',vol:.6});u.dryF=ctl.fire}
-    if((ambT-=dt)<0){ambT=9+Math.random()*13;const l=AMBS[t],n=l[Math.random()*l.length|0];snd(t+'_'+n,{p:n=='radio_chatter'?null:around(n=='incoming_shell'?45:70,n=='incoming_shell'?25:8),vol:n=='radio_chatter'?.35:1.8,bus:'amb'})}
+    // A long radio recording plays through once, then the air goes quiet for a while. Short clips fire one at a time
+    if(radT>0&&sustain('radio',t+'_radio_chatter',{bus:'amb',vol:.75*(1-heat*.3),fade:.25,top:1})){const v=held_.get('radio');if(v){if(!v.len)radT=v.len=v.b.buffer.duration-.4;radT-=dt;ambT=15+Math.random()*20}}else radT=0;
+    if((ambT-=dt)<0){ambT=9+Math.random()*13;const l=AMBS[t],n=l[Math.random()*l.length|0];if(n=='radio_chatter'&&takesOf(t+'_'+n).some(x=>x.buf&&x.buf.duration>8))radT=1;else snd(t+'_'+n,{p:n=='radio_chatter'?null:around(n=='incoming_shell'?45:70,n=='incoming_shell'?25:8),vol:n=='radio_chatter'?.35:1.8,bus:'amb'})}
     if((voxT-=dt)<0){voxT=5+Math.random()*9;const l=near_(units.filter(u=>!u.dead&&u.type=='inf'&&u!=me)).filter(x=>x[0]<70);if(l.length){const u=l[Math.random()*Math.min(4,l.length)|0][1];snd(N(u.side,'voice_orders'),{p:u.p,reach:22})}}}
   reap()}
 /* ---------- Sound lab: drop files on the game, hear them, set levels ---------- */

@@ -12,7 +12,7 @@ const base=f=>f.replace(/\.[^.]+$/,'').replace(/[_-]\d{1,3}$/,'').toLowerCase().
 const walk=(d,p='')=>readdirSync(join(d,p),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d,join(p,e.name)):[join(p,e.name)]);
 mkdirSync(sfx,{recursive:true});let made=0,odd=[];
 if(existsSync(masters)){const l=walk(masters).filter(f=>/\.(wav|aiff?|flac)$/i.test(f));if(l.length&&spawnSync('ffmpeg',['-version']).status!==0){console.error('ffmpeg is needed to convert masters/. Install it, or put finished files in sfx/ yourself.');process.exit(1)}
-  for(const f of l){const n=f.split(/[\\/]/).pop();if(!known(n)){odd.push(n);continue}const loop=/_loop$/.test(base(n)),to=join(sfx,n.replace(/\.[^.]+$/,'').toLowerCase()+(loop?'.flac':'.mp3')),from=join(masters,f);if(existsSync(to)&&statSync(to).mtimeMs>=statSync(from).mtimeMs)continue;
+  for(const f of l){const n=f.split(/[\\/]/).pop();if(!known(n)){odd.push(n);continue}const loop=/_(loop|wind_ambience)$/.test(base(n)),to=join(sfx,n.replace(/\.[^.]+$/,'').toLowerCase()+(loop?'.flac':'.mp3')),from=join(masters,f);if(existsSync(to)&&statSync(to).mtimeMs>=statSync(from).mtimeMs)continue;
     const r=spawnSync('ffmpeg',['-y','-v','error','-i',from,'-ar','48000',...(loop?['-sample_fmt','s16','-c:a','flac','-compression_level','8']:['-c:a','libmp3lame','-q:a','0']),to]);if(r.status!==0)console.error(`Could not convert ${n}: ${r.stderr}`);else made++}}
 const files=readdirSync(sfx).filter(f=>KINDS.test(f)).sort();for(const f of files)if(!known(f))odd.push(f);
 let mix={};try{mix=JSON.parse(readFileSync(out,'utf8')).mix||{}}catch{}
