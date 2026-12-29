@@ -72,6 +72,15 @@ Every infantryman carries three, and so does the enemy. An ammunition box on the
 - **Fuse:** it goes off three seconds after the throw, and bounces and rolls until then, so you can throw it around a corner.
 - **Warning:** a flashing marker shows which way an enemy grenade is when one lands close. Move.
 
+## Snipers
+
+From the Vietnam War on, every second infantry squad brings a sniper, on both sides. They count as infantry everywhere else, wear a brimmed hat, and have a crosshair above them in the command view.
+
+- **Take one over:** press ↓ on the controller, 4 on the keyboard, or the Sniper button.
+- **Scope:** L2 or right click. ↑ and ↓, the wheel, or R1 switch between 4x and 8x. One hit drops an infantryman. The rifle can't hurt armor, and there is no rocket launcher.
+- **Steady your aim:** the scope drifts as you breathe. Stand still, lie down, or hold L3 (Shift) to hold your breath for up to four seconds.
+- **Enemy snipers** like houses and lie down before they shoot. Their scope glints when they aim, if nothing is between you.
+
 ## Selecting groups and going prone
 
 - **Groups on the controller:** hold ✕ to grow a circle and sweep it over your troops. Tap ✕ twice on a unit for every unit of that kind in view. L1 selects everyone, and holding L2 adds to what you have.
@@ -111,9 +120,11 @@ Play at https://patricknavarre.github.io/CommandAndDescend/. Nobody needs an acc
 
 1. Press **Play with a friend**, then **Open a room**.
 2. Send the invite link. It opens straight into your room. Your friend can also type in the five character code.
-3. Pick the war, both press **Ready**, and either of you starts the battle.
+3. Pick how you fight and the war, both press **Ready**, and either of you starts the battle.
 
-Whoever opens the room is Blue and the friend is Red, on both screens, with equal armies and gear. A gold marker with their name shows which unit the other player is driving. The battle keeps running while a menu is open. Two people fit in a room, and it closes when the person who opened it leaves.
+**Together, against the computer:** you are both Blue and share one army and one stock of supplies. Pick the difficulty, and in the Iraq war one of the five real battlefields if you like. Take over any unit your friend isn't driving. While one of you commands from above, the troops follow orders. When you are both in first person, your staff leads the rest. You win and lose together. If your friend drops out, whoever opened the room can fight on.
+
+**Against each other:** whoever opens the room is Blue and the friend is Red, on both screens, with equal armies and gear. A gold marker with their name shows which unit the other player is driving. The battle keeps running while a menu is open. Two people fit in a room, and it closes when the person who opened it leaves.
 
 The players' browsers connect directly to each other with WebRTC, so each can technically see the other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some networks and browsers block this kind of connection, and then the game needs a relay to pass the traffic on. Put the address of one in `relay.json`, as `{"url": "..."}`, where the address returns a list of ICE servers. A [Metered](https://www.metered.ca/tools/openrelay/) TURN credential address works. Use only the credential's own API key there, never the account's secret key, because the file is public. Your friend hears the sounds in `sfx`, not ones you dropped into your own browser.
 
@@ -147,7 +158,7 @@ These are battlefields built around real places, not exact copies. Force sizes a
 
 ## Sound
 
-The game asks for 232 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 244 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
