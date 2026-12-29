@@ -18,7 +18,7 @@ Then open http://localhost:8000.
 
 - **Campaign:** a hex map with cities, four resources, buildings, research and an enemy that expands against you. Capture the enemy capital to win.
 - **Battle:** engaging an enemy opens a real-time battle on that ground, with the troops you have in that territory. Losses are permanent.
-- **Winning a battle:** beat every enemy unit. Destroying their HQ cuts off reinforcements and sends their aircraft home, but you still have to clear out whoever is left. They come looking for you, and red markers show where they are. Against a friend, destroying the HQ wins.
+- **Winning a battle:** beat every enemy unit. Destroying their HQ cuts off reinforcements and sends their aircraft home, but you still have to clear out whoever is left. They come looking for you, and red markers show where they are. If your HQ falls, nobody else can join you, but you fight on until your last soldier is down, and he can still win it. You get a warning when your HQ is hit, at half strength, and when it is about to fall. Against a friend, destroying the HQ wins.
 - **Building an army:** plains bring manpower, forests supplies, hills steel and dry steppe fuel. Infantry can be raised in any city, armor needs a factory and aircraft need an airfield.
 - **First person:** take over any unit at any point in the battle. Your staff leads the rest while you fight.
 
