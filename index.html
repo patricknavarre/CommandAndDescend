@@ -259,10 +259,14 @@ all_vehicle_destroyed|Vehicle destroyed|p|3
 all_hq_destroyed|HQ destroyed|p|1
 all_wreck_fire_loop|Wreck burning|s|2
 all_step_dirt|Footsteps, dirt and grass|s|8
+all_walk_dirt|Slow steps, dirt and grass|s|8
 all_step_sand|Footsteps, sand|s|8
+all_walk_sand|Slow steps, sand|s|8
 all_step_snow|Footsteps, snow|s|8
+all_walk_snow|Slow steps, snow|s|8
 all_nvg_toggle|Night vision goggles, on and off|p|2
 all_step_wood|Footsteps, wooden floors and stairs in houses|s|8
+all_walk_wood|Slow steps, wooden floors and stairs in houses|s|8
 all_tank_shift|Inside the tank: gear change|s|4
 all_tank_breech|Inside the tank: breech closes on a shell|p|3
 all_tank_range|Inside the tank: range set on the sight|s|2
@@ -532,7 +536,7 @@ function flyby(u){const name=N(u.side,'air_flyby'),all=takesOf(name);if(!all.len
   relV.copy(u.p).sub(cam.position);const v2=u.v.lengthSq();if(v2<100)return 0;const ta=-relV.dot(u.v)/v2;if(ta<=.05||ta>t.pk||time<flyNext)return 0;near0.copy(u.p).addScaledVector(u.v,ta);if(near0.distanceTo(cam.position)>130)return 0;
   const s=place(near0,50),g=s.g*level(name);if(g<.012)return 0;heard.add(name);trace(name);const b=AC.createBufferSource(),G_=AC.createGain(),lp=AC.createBiquadFilter();ear.set(1,0,0).applyQuaternion(cam.quaternion);const way=Math.sign(ear.dot(u.v));
   b.buffer=t.way&&t.way!=way&&t.buf.numberOfChannels>1?mirrored(t):t.buf;lp.frequency.value=s.cut;const now=AC.currentTime,off=t.pk-ta;G_.gain.setValueAtTime(off>.05?0:g,now);G_.gain.linearRampToValueAtTime(g,now+.12);b.connect(lp).connect(G_).connect(bus.fx);b.start(now,off);u.flyT=null;flyNext=time+2.5;u.fb=time+Math.max(6,t.buf.duration*.75);return 1}
-async function decode(t){if(t.buf||t.bad||t.busy||!AC)return;t.busy=1;try{t.buf=await AC.decodeAudioData(typeof t.src=='string'?await(await fetch(t.src)).arrayBuffer():await t.src.arrayBuffer());t.at=firstSound(t.buf);if(t.at<0){t.buf=null;t.bad=1}else if(/_(wind_ambience|amb_bed_loop)/.test(t.file))t.buf=seamless(t.buf);else{const c=!t.mine&&CUTS[t.file.split('/').pop().replace(/\.[^.]+$/,'')];if(c&&c[c.length-1]/1000<=t.buf.duration)t.cuts=(/_step_/.test(t.file)?steps:/_burst/.test(t.file)?bursts:rounds)(t.buf,c)}}catch{t.bad=1;if(typeof t.src=='string')t.el=1}t.busy=0}
+async function decode(t){if(t.buf||t.bad||t.busy||!AC)return;t.busy=1;try{t.buf=await AC.decodeAudioData(typeof t.src=='string'?await(await fetch(t.src)).arrayBuffer():await t.src.arrayBuffer());t.at=firstSound(t.buf);if(t.at<0){t.buf=null;t.bad=1}else if(/_(wind_ambience|amb_bed_loop)/.test(t.file))t.buf=seamless(t.buf);else{const c=!t.mine&&CUTS[t.file.split('/').pop().replace(/\.[^.]+$/,'')];if(c&&c[c.length-1]/1000<=t.buf.duration)t.cuts=(/_(step|walk)_/.test(t.file)?steps:/_burst/.test(t.file)?bursts:rounds)(t.buf,c)}}catch{t.bad=1;if(typeof t.src=='string')t.el=1}t.busy=0}
 const preload=pre=>{for(const[n]of LIB)if(pre.some(p=>n.startsWith(p)))takesOf(n).forEach(decode)};
 const preloadNow=()=>preload(['all_',...new Set(era.map(e=>ERAS[e].id+'_'))]);
 async function findSounds(){let l=['wilhelm.mp3'];try{const j=await(await fetch('sfx/sounds.json',{cache:'no-cache'})).json();l=j.files||l;Object.assign(MIX,j.mix||{});Object.assign(CUTS,j.cuts||{})}catch{}
@@ -611,7 +615,8 @@ function fireSound(u,w,from,k){const s=u.side,p=u==me?null:from,vol=u==me?.85:1.
 function boomSound(p,kind){const far=p.distanceTo(cam.position)>95;if(kind=='vehicle')return snd('all_vehicle_destroyed',{p,syn:'boom',reach:55});if(kind=='hq')return snd('all_hq_destroyed',{p,syn:'boom',reach:90});if(kind=='drone')return snd(theme()+'_drone_strike',{p,syn:'boom',reach:45});
   const n='all_explosion_'+(kind=='large'?'large_':'small_');snd(far&&has(n+'far')?n+'far':n+'close',{p,syn:'boom',reach:kind=='large'?60:40})}
 const surf=()=>{const t=theme();return t=='korea'?'snow':t=='gulf'||t=='oef'||t=='oif'?'sand':'dirt'};
-function stepSound(u){const mine=u==me;if(!mine&&u.p.distanceTo(cam.position)>38)return;snd('all_step_'+(houses.length&&u.p.y>H(u.p.x,u.p.z)+.05&&inHouse(u.p)>=0?'wood':surf()),{p:mine?null:u.p,vol:mine?.75:.95,gap:.02,rate:.06,reach:9});if(theme()=='viet'&&Math.random()<.3)snd('viet_foley_brush',{p:mine?null:u.p,vol:.4,reach:9})}
+// Below about 3.4 m/s (creeping, aiming, crawling) the softer walking steps play, once that surface has them
+function stepSound(u){const mine=u==me;if(!mine&&u.p.distanceTo(cam.position)>38)return;const g=houses.length&&u.p.y>H(u.p.x,u.p.z)+.05&&inHouse(u.p)>=0?'wood':surf(),slow=Math.hypot(u.v.x,u.v.z)<3.4&&has('all_walk_'+g);snd((slow?'all_walk_':'all_step_')+g,{p:mine?null:u.p,vol:(mine?.75:.95)*(slow?.55:1),gap:.02,rate:.06,reach:9});if(theme()=='viet'&&Math.random()<.3)snd('viet_foley_brush',{p:mine?null:u.p,vol:.4,reach:9})}
 const AMBS={ww1:['amb_barrage','whistle'],ww2:['amb_siren'],korea:['amb_bugle'],viet:['amb_helicopters'],gulf:['radio_chatter'],oef:['radio_chatter'],oif:['radio_chatter'],ukr:['amb_artillery','incoming_shell']};
 const around=(d,y=8)=>{const a=Math.random()*6.283;return V(cam.position.x+Math.sin(a)*d,cam.position.y+y,cam.position.z+Math.cos(a)*d)};
 function scape(dt,live){drawTrace(dt);if(!AC)return;const t=theme(),near_=l=>l.map(u=>[u.p.distanceTo(cam.position),u]).sort((a,b)=>a[0]-b[0]);heat=Math.max(0,heat-dt*.22);
