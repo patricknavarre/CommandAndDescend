@@ -18,6 +18,7 @@
   "oif_music_campaign_01.mp3",
   "oif_music_campaign_02.mp3",
   "oif_radio_chatter_01.mp3",
+  "oif_rifle_fire_close_01.flac",
   "oif_rocket_fire_01.mp3",
   "oif_rocket_fire_02.mp3",
   "oif_sniper_fire_close_01.mp3",
@@ -33,5 +34,8 @@
   "ww1_rifle_fire_close_08.mp3",
   "ww1_rifle_fire_close_09.mp3"
  ],
- "mix": {}
+ "mix": {},
+ "cuts": {
+  "oif_rifle_fire_close_01": [20,115,200,280,362,445,528,614,701,785,875,958,1044,1127,1210,1290,1372,1450,1532,1614,1685,1768,1851,1931,2012,2091,2172,2253]
+ }
 }
