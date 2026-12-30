@@ -16,7 +16,10 @@ Then open http://localhost:8000.
 
 ## How it fits together
 
-- **Campaign:** a hex map with cities, four resources, buildings, research and an enemy that expands against you. Capture the enemy capital to win.
+- **Campaign:** one map for each war, with real places and real Marine Corps battles, four resources, buildings, research, supply lines and an enemy that expands against you. Take every named battle, then the last one, to win the war. Your most experienced squads pass their honors on to the next.
+- **Open ground:** much of each map has nobody on it. Walk a squad in to claim it without a battle, and it pays every turn. An army takes two steps a turn, or attacks once instead. A star pays double, and a question mark hides something for whoever gets there first.
+- **Supply lines:** a territory needs an unbroken chain of your own ground back to a city. Cut off, it earns nothing, its army fights at three quarters strength with one grenade each and slow reloads, and after three turns it shrinks. A city feeds itself until the other side holds everything around it. The same goes for the enemy.
+- **Named units:** every squad, crew and flight has a real Marine unit's name and named Marines in it. They gain experience in battles they live through. The Units tab shows their record, lets you change any name, and remembers the fallen.
 - **Battle:** engaging an enemy opens a real-time battle on that ground, with the troops you have in that territory. Losses are permanent.
 - **Winning a battle:** beat every enemy unit. Destroying their HQ cuts off reinforcements and sends their aircraft home, but you still have to clear out whoever is left. They come looking for you, and red markers show where they are. If your HQ falls, nobody else can join you, but you fight on until your last soldier is down, and he can still win it. You get a warning when your HQ is hit, at half strength, and when it is about to fall. Against a friend, destroying the HQ wins.
 - **Building an army:** plains bring manpower, forests supplies, hills steel and dry steppe fuel. Infantry can be raised in any city, armor needs a factory and aircraft need an airfield.
@@ -28,7 +31,7 @@ Tanks and other vehicles can run over enemy infantry. Keep your own head up: the
 
 ## Eras
 
-World War I, World War II, Korean War, Vietnam War, Gulf War, Afghanistan, Iraq, and Ukraine and Russia. Each has its own weapons, vehicles, aircraft and battlefield. In a campaign you can research your way from one era to the next.
+World War I, World War II, Korean War, Vietnam War, Gulf War, Afghanistan, Iraq, and Ukraine and Russia. Each has its own weapons, vehicles, aircraft and battlefield. You lead US Marines in every war except Ukraine, where no American Marines have fought and you lead the Ukrainian Marine Corps.
 
 ## Controls
 
@@ -131,23 +134,40 @@ The players' browsers connect directly to each other with WebRTC, so each can te
 
 ## Winning a campaign
 
-1. **Expand.** Take the weak grey territories around you. Hills and dry steppe give the steel and fuel that build tanks.
-2. **Split your army.** Send about double the defender's strength. Whoever stays can attack somewhere else in the same turn.
+1. **Expand.** Walk squads into open ground and take the weak grey territories around you. Hills and desert give the steel and fuel that build tanks.
+2. **Split your army.** Send about double the defender's strength. Whoever stays can attack or claim ground somewhere else in the same turn.
 3. **Take a second city,** then build armor and aircraft closer to the front.
-4. **Gather one strong army** and march it to Varrek.
+4. **Protect your supply lines, and cut theirs.** Garrisons at the named battles get fresh troops every few turns unless you surround them.
+5. **Gather one strong army** for the last battle, which opens once you hold the others.
 
 The number on a territory is its army's strength: infantry count 1, armor 3, aircraft 4. A red **!** means the enemy can take that territory next turn. The **Plan** panel lists your best moves, and tapping one does it.
 
+## The wars
+
+| War | Named battles, in campaign order |
+| --- | --- |
+| World War I | Belleau Wood, Soissons, Saint-Mihiel, Blanc Mont, the Meuse |
+| World War II, the Pacific | Guadalcanal, Tarawa, Saipan, Peleliu, Iwo Jima, Okinawa |
+| Korea | the Naktong Bulge, Inchon, Seoul, the Punchbowl, Outpost Vegas, the Chosin Reservoir |
+| Vietnam | Van Tuong (Starlite), Hue City, Dai Do, Con Thien, the Hill Fights, Da Krong Valley (Dewey Canyon) |
+| The Gulf War | Khafji, the Breach, Al Jaber, Burgan, Kuwait International Airport |
+| Afghanistan | Garmsir, Nawa, Marjah, Now Zad, Sangin |
+| Iraq | Haditha Dam, Al Asad, Ramadi, Fallujah (April and November 2004), Karma by night, Baghdad |
+| Ukraine | Davydiv Brid, Staromaiorske, Urozhaine, Krynky, Mariupol |
+
+The battlefields are inspired by the real places, not exact copies. The Marines' names are made up. Each map keeps its order by geography, not always by date.
+
 ## The Iraq campaign
 
-Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian border to Baghdad. Five places on the map are named battles with their own battlefields:
+Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian border to Baghdad. These places on the map are named battles with their own battlefields. 3/4, Darkside, is with you from the first turn:
 
 | Battle | When | The ground |
 |---|---|---|
 | Haditha Dam | April 2003 | The road across the top, the powerhouse, the spillway and a village below |
 | Al Asad | April 2003 | Runway, aircraft shelters, control tower and fuel tanks |
 | Ramadi | 2006 | City streets, the Government Center and two outposts by the river |
-| Fallujah | November and December 2004 | The cloverleaf outside the city, then the city itself |
+| Fallujah, first battle | April 2004 | The cloverleaf and the first blocks of the city |
+| Fallujah, second battle | November and December 2004 | The same ground, then the city itself |
 | Baghdad | April 2003 | The avenue to the government district |
 
 - The order follows the river, not the calendar. Fallujah and Ramadi can go either way round, and Baghdad opens once you hold the other four.
@@ -212,6 +232,10 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Two player battles | the `Two players` section: `sendWorld()`, `readWorld()`, `onMsg()` and `lobby()` |
 | Goals and suggested moves | `goals()` and `moves()` |
 | Enemy pace by difficulty | `endTurn()` and `NERVE` |
-| Campaign map and cities | `const ROWS` and `CITY` |
+| The wars: maps, cities, battles, unit names | `const WARS` |
+| Named battlefields | `const BATTLES` and `field_()` |
+| Supply lines | `supply()`, `cut()` and `starve()` |
+| Named units | `roster()`, `recruit()`, `toll()` and `unitCard()` |
+| Open ground and finds | `scatter()`, `discover()` and `claim()` |
 
 Campaign progress and settings are saved in the browser's local storage.
