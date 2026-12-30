@@ -168,7 +168,7 @@ These are battlefields built around real places, not exact copies. Force sizes a
 
 ## Sound
 
-The game asks for 254 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 256 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
@@ -180,6 +180,7 @@ The game asks for 254 sounds by name. Any that isn't recorded yet uses a generat
 - **Radio chatter** can be short clips (2 to 6 s, fired at random) or one long recording, which plays through once and then rests.
 - **Bullets passing by** (`all_bullet_by`) play only for rounds that pass within 1.3 m of your own head while you are on foot. The distance is `WHIZ` in `index.html`.
 - **A recorded burst** can serve as single shots. `cuts` in `sfx/sounds.json` lists where each round starts, in ms, and the game plays one round per shot (see `oif_rifle_fire_close_01`). The last round should ring out.
+- **Distant enemy bursts** (`oif_enemy_rifle_far_burst`) mix in with the single shots of `oif_enemy_rifle_far`. The game makes bursts of 3 to 11 rounds from one long recording, using its `cuts`.
 - **Automatic guns** can be single shots, or a loop with an ending: `gulf_air_guns_loop_01.wav` plus `gulf_air_guns_tail_01.wav`.
 - **Levels:** set them in the Sound lab, press **Copy levels**, and paste them into `mix` in `sfx/sounds.json`.
 

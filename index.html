@@ -436,6 +436,7 @@ oef_wind_ambience|Mountain wind|s|1
 oef_voice_orders|Orders and shouts|s|10
 oef_enemy_rifle_close|Enemy rifle: fire, close|p|6
 oef_enemy_rifle_far|Enemy rifle: fire, distant|s|4
+oef_enemy_rifle_far_burst|Enemy rifle: automatic fire, distant|s|3
 oef_enemy_rpg_fire|RPG: fire|p|4
 oef_enemy_rpg_fly_loop|RPG: in flight|s|3
 oef_enemy_truck_loop|Gun truck: engine|s|2
@@ -466,6 +467,7 @@ oif_wind_ambience|Wind over the city|s|1
 oif_voice_orders|Orders and shouts|s|10
 oif_enemy_rifle_close|Enemy rifle: fire, close|p|6
 oif_enemy_rifle_far|Enemy rifle: fire, distant|s|4
+oif_enemy_rifle_far_burst|Enemy rifle: automatic fire, distant|s|3
 oif_enemy_rpg_fire|RPG: fire|p|4
 oif_enemy_rpg_fly_loop|RPG: in flight|s|3
 oif_enemy_truck_loop|Gun truck: engine|s|2
@@ -512,7 +514,9 @@ function seamless(b){const L_=b.length,n=Math.min(1.5*b.sampleRate,L_/4)|0,o=AC.
 // Every round keeps its own attack, then blends into the ring of the last round, so taps, bursts and full auto all end the way the recording does
 const CUTS={};
 function rounds(b,ms){const R_=b.sampleRate,at=ms.map(m=>Math.max(0,((m-4)/1000*R_)|0)),z=at[at.length-1],n=b.length-z,x0=.06*R_,x1=.08*R_,fi=.003*R_,fo=.06*R_;return at.map(a=>{const o=AC.createBuffer(b.numberOfChannels,n,R_);for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),q=o.getChannelData(c);for(let k=0;k<n;k++){const w=a==z?1:clamp((k-x0)/(x1-x0),0,1);q[k]=((w<1?i[a+k]*Math.cos(w*Math.PI/2):0)+(w>0?i[z+k]*Math.sin(w*Math.PI/2):0))*Math.min(1,k/fi,(n-k)/fo)}}return o})}
-async function decode(t){if(t.buf||t.bad||t.busy||!AC)return;t.busy=1;try{t.buf=await AC.decodeAudioData(typeof t.src=='string'?await(await fetch(t.src)).arrayBuffer():await t.src.arrayBuffer());t.at=firstSound(t.buf);if(t.at<0){t.buf=null;t.bad=1}else if(/_(wind_ambience|amb_bed_loop)/.test(t.file))t.buf=seamless(t.buf);else{const c=!t.mine&&CUTS[t.file.split('/').pop().replace(/\.[^.]+$/,'')];if(c&&c[c.length-1]/1000<t.buf.duration)t.cuts=rounds(t.buf,c)}}catch{t.bad=1;if(typeof t.src=='string')t.el=1}t.busy=0}
+// A recording named ..._burst stays automatic fire, but comes out as a dozen different bursts of 3 to 11 rounds, each ending in the ring of the last round
+function bursts(b,ms){const R_=b.sampleRate,at=ms.map(m=>Math.max(0,((m-4)/1000*R_)|0)),N_=at.length,z=at[N_-1],x0=.06*R_,x1=.08*R_,fi=.003*R_,fo=.06*R_;return[...Array(12)].map((_,j)=>{const n=3+(j*8/11|0),i0=(j*7)%(N_-n),e=at[i0+n-1]-at[i0],len=e+b.length-z,o=AC.createBuffer(b.numberOfChannels,len,R_);for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),q=o.getChannelData(c);for(let k=0;k<len;k++){const w=clamp((k-e-x0)/(x1-x0),0,1);q[k]=((w<1?i[at[i0]+k]*Math.cos(w*Math.PI/2):0)+(w>0?i[z+k-e]*Math.sin(w*Math.PI/2):0))*Math.min(1,k/fi,(len-k)/fo)}}return o})}
+async function decode(t){if(t.buf||t.bad||t.busy||!AC)return;t.busy=1;try{t.buf=await AC.decodeAudioData(typeof t.src=='string'?await(await fetch(t.src)).arrayBuffer():await t.src.arrayBuffer());t.at=firstSound(t.buf);if(t.at<0){t.buf=null;t.bad=1}else if(/_(wind_ambience|amb_bed_loop)/.test(t.file))t.buf=seamless(t.buf);else{const c=!t.mine&&CUTS[t.file.split('/').pop().replace(/\.[^.]+$/,'')];if(c&&c[c.length-1]/1000<t.buf.duration)t.cuts=(/_burst/.test(t.file)?bursts:rounds)(t.buf,c)}}catch{t.bad=1;if(typeof t.src=='string')t.el=1}t.busy=0}
 const preload=pre=>{for(const[n]of LIB)if(pre.some(p=>n.startsWith(p)))takesOf(n).forEach(decode)};
 const preloadNow=()=>preload(['all_',...new Set(era.map(e=>ERAS[e].id+'_'))]);
 async function findSounds(){let l=['wilhelm.mp3'];try{const j=await(await fetch('sfx/sounds.json',{cache:'no-cache'})).json();l=j.files||l;Object.assign(MIX,j.mix||{});Object.assign(CUTS,j.cuts||{})}catch{}
@@ -575,13 +579,17 @@ function sfx(n,p){
 /* ---------- What the game asks for, and when ---------- */
 const N=(side,n)=>`${ERAS[era[side]].id}_${n}`,rebels=side=>side==1&&fac(ERAS[era[1]]),theme=()=>ERAS[Math.max(...era)].id,uidOf=u=>u.uid||(u.uid=++uidN);let uidN=0,heat=0,ambT=6,radT=0,voxT=9,hurtT=0;
 const heard=new Set(),FAR={sniper_fire_close:'sniper_fire_far',rifle_fire_close:'rifle_fire_far',enemy_rifle_close:'enemy_rifle_far',tank_main_close:'tank_main_far',air_guns:'air_guns_far'};
+let brNext=0;
 function fireSound(u,w,from,k){const s=u.side,p=u==me?null:from,vol=u==me?.85:1.15;heat=Math.min(1,heat+.12);let n,syn=k.snd;
   if(w=='nade'){snd(grim(s,'throw'),{p,vol,syn,rate:.025});return}
   if(u.type=='inf')n=w=='rifle'?u.sn?'sniper_fire_close':(rebels(s)?'enemy_rifle_close':'rifle_fire_close'):rebels(s)?'enemy_rpg_fire':k.lob?'rifle_grenade_fire':'rocket_fire';
   else if(u.type=='tank')n=w=='shell'?(rebels(s)?'enemy_truck_gun':'tank_main_close'):'tank_mg_fire';
   else n=w=='cannon'?'air_guns':w=='rocket'?'air_rocket_fire':u.k.kind=='drone'?'drone_release':'air_bomb_fall';
   // Beyond about 95 m the distant version takes over, once it exists
-  const id=ERAS[era[s]].id,f=id+'_'+FAR[n];n=id+'_'+n;if(p&&CAT.has(f)&&from.distanceTo(cam.position)>95){if(has(f))n=f;else trace(f)}
+  const id=ERAS[era[s]].id,f=id+'_'+FAR[n];n=id+'_'+n;if(p&&CAT.has(f)&&from.distanceTo(cam.position)>95){
+    // Far off, about one enemy shot in five is heard as a burst. That soldier's own shots stay quiet until it is over, and bursts are at least 1.2 s apart
+    const fb=f+'_burst';if(has(fb)){if(time<u.brT)return;if(time>brNext&&Math.random()<.2&&snd(fb,{p,vol,rate:.025})){const x=LIB.get(fb).last,d=x&&x.was?x.was.duration:2;u.brT=time+d*.8;brNext=time+1.2;return}}
+    if(has(f))n=f;else trace(f)}
   if((w=='cannon'||w=='mg')&&has(n+'_loop')){u.gun_={n,t:AC?AC.currentTime+.17:0};return}snd(n,{p,vol,syn,rate:.025});
   if(u==me&&u.type=='tank'&&w=='shell')snd(id+'_tank_main_reload',{delay:.3,vol:.7})}
 function boomSound(p,kind){const far=p.distanceTo(cam.position)>95;if(kind=='vehicle')return snd('all_vehicle_destroyed',{p,syn:'boom',reach:55});if(kind=='hq')return snd('all_hq_destroyed',{p,syn:'boom',reach:90});if(kind=='drone')return snd(theme()+'_drone_strike',{p,syn:'boom',reach:45});
