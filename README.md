@@ -19,7 +19,7 @@ Then open http://localhost:8000.
 - **Campaign:** one map for each war, with real places and real Marine Corps battles, four resources, buildings, research, supply lines and an enemy that expands against you. Take every named battle, then the last one, to win the war. Your most experienced squads pass their honors on to the next.
 - **Open ground:** much of each map has nobody on it. Walk a squad in to claim it without a battle, and it pays every turn. An army takes two steps a turn, or attacks once instead. A star pays double, and a question mark hides something for whoever gets there first.
 - **Supply lines:** a territory needs an unbroken chain of your own ground back to a city. Cut off, it earns nothing, its army fights at three quarters strength with one grenade each and slow reloads, and after three turns it shrinks. A city feeds itself until the other side holds everything around it. The same goes for the enemy.
-- **Named units:** every squad, crew and flight has a real Marine unit's name and named Marines in it. They gain experience in battles they live through. The Units tab shows their record, lets you change any name, and remembers the fallen.
+- **Named units:** every squad, crew and flight has a real Marine unit's name and Marines with made-up nicknames in it. They gain experience in battles they live through. The Units tab shows their record, lets you change any name, and remembers the fallen.
 - **Battle:** engaging an enemy opens a real-time battle on that ground, with the troops you have in that territory. Losses are permanent.
 - **Winning a battle:** beat every enemy unit. Destroying their HQ cuts off reinforcements and sends their aircraft home, but you still have to clear out whoever is left. They come looking for you, and red markers show where they are. If your HQ falls, nobody else can join you, but you fight on until your last soldier is down, and he can still win it. You get a warning when your HQ is hit, at half strength, and when it is about to fall. Against a friend, destroying the HQ wins.
 - **Building an army:** plains bring manpower, forests supplies, hills steel and dry steppe fuel. Infantry can be raised in any city, armor needs a factory and aircraft need an airfield.
@@ -155,7 +155,7 @@ The number on a territory is its army's strength: infantry count 1, armor 3, air
 | Iraq | Haditha Dam, Al Asad, Ramadi, Fallujah (April and November 2004), Karma by night, Baghdad |
 | Ukraine | Davydiv Brid, Staromaiorske, Urozhaine, Krynky, Mariupol |
 
-The battlefields are inspired by the real places, not exact copies. The Marines' names are made up. Each map keeps its order by geography, not always by date.
+The battlefields are inspired by the real places, not exact copies. No real Marine is named: the squads use joke nicknames. Each map keeps its order by geography, not always by date.
 
 ## The Iraq campaign
 
