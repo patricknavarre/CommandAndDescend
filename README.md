@@ -85,11 +85,11 @@ From the Vietnam War on, every second infantry squad brings a sniper, on both si
 - **Steady your aim:** the scope drifts as you breathe. Stand still, lie down, or hold L3 (Shift) to hold your breath for up to four seconds.
 - **Enemy snipers** like houses and lie down before they shoot. Their scope glints when they aim, if nothing is between you.
 
-## Selecting groups and going prone
+## Selecting groups, kneeling and going prone
 
 - **Groups on the controller:** hold ✕ to grow a circle and sweep it over your troops. Tap ✕ twice on a unit for every unit of that kind in view. L1 selects everyone, and holding L2 adds to what you have.
 - **Groups with the mouse:** drag a box, or double click a unit for every one of that kind in view. Shift adds.
-- **Prone:** press R3 or ○, or C on the keyboard. You are harder to spot and hit, your aim is steadier, and you crawl. Jumping or sprinting gets you up.
+- **Kneel and prone:** press R3 or ○, or C on the keyboard. Each press takes you one step: kneel, lie prone, stand. The button shows what the next press does. The lower you are, the harder you are to spot and hit and the steadier your aim, but the slower you move. Jumping or sprinting gets you up.
 - **Camera:** press the touchpad button, or V on the keyboard.
 
 ## Inside the tank
