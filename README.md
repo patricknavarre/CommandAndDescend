@@ -247,4 +247,4 @@ Campaign progress and settings are saved in the browser's local storage.
 - Streets, fields and deserts are dressed from a seeded list (`dress()`), so both players in a shared battle see the same things. Scenery is drawn in tiles, only where it is near and in view.
 - Iraqi and Afghan roads have no painted lines: broken tarmac, patches and drifted sand.
 - Vietnam battles have fighting holes, and five of them have a tunnel you can walk through (`tun` and `dig` on a battle). Tunnel guards don't count toward clearing the field.
-- If a machine is slow, set Graphics to low in the options.
+- If a machine is slow, switch the graphics setting down in the options.
