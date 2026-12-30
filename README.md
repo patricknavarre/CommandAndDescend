@@ -239,3 +239,12 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Open ground and finds | `scatter()`, `discover()` and `claim()` |
 
 Campaign progress and settings are saved in the browser's local storage.
+
+## Look and ground detail
+
+- Soldiers are sculpted in code with faces, folded cloth and gear for each era, in three levels of detail. Vehicles have linked tracks, real wheels and stowage. Wear is set per era: heavy on the old, light on the modern.
+- The tank interior is lit through its vision blocks, by a roof lamp and by the muzzle flash. Sunlight moves across it as the turret turns.
+- Streets, fields and deserts are dressed from a seeded list (`dress()`), so both players in a shared battle see the same things. Scenery is drawn in tiles, only where it is near and in view.
+- Iraqi and Afghan roads have no painted lines: broken tarmac, patches and drifted sand.
+- Vietnam battles have fighting holes, and five of them have a tunnel you can walk through (`tun` and `dig` on a battle). Tunnel guards don't count toward clearing the field.
+- If a machine is slow, set Graphics to low in the options.
