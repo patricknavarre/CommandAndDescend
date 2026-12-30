@@ -55,6 +55,7 @@ On phones and tablets an on-screen controller appears in battle, with the same b
 - **Drag** to move the view, **pinch** to zoom and **twist** to turn. Hold, then drag, to draw a box around units.
 - **In first person,** drag anywhere to aim, pinch to raise or lower your sights, and slide on R2 to fire and aim together. Push the left stick past its ring to sprint.
 - **On the campaign map,** pinch or scroll to zoom and drag to move.
+- **With a controller,** the left stick moves a hand across the campaign map. ✕ presses the territory or button under it, the D-pad jumps from item to item, and the right stick scrolls the side panel.
 
 It can be turned off in the pause menu.
 
