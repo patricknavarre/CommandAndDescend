@@ -14,7 +14,9 @@
   "all_impact_wall_04.mp3",
   "all_music_title_01.mp3",
   "all_weapon_dryfire_01.mp3",
+  "oif_air_flyby_01.mp3",
   "oif_amb_bed_loop_01.flac",
+  "oif_enemy_rifle_close_01.mp3",
   "oif_enemy_rifle_far_01.mp3",
   "oif_enemy_rifle_far_02.mp3",
   "oif_enemy_rifle_far_burst_01.flac",
@@ -37,7 +39,10 @@
   "ww1_rifle_fire_close_08.mp3",
   "ww1_rifle_fire_close_09.mp3"
  ],
- "mix": {},
+ "mix": {
+  "oif_rifle_fire_close": 2,
+  "oif_enemy_rifle_close": 0.5
+ },
  "cuts": {
   "oif_rifle_fire_close_01": [20,115,200,280,362,445,528,614,701,785,875,958,1044,1127,1210,1290,1372,1450,1532,1614,1685,1768,1851,1931,2012,2091,2172,2253],
   "oif_enemy_rifle_far_burst_01": [20,115,200,280,362,445,528,614,701,785,875,958,1044,1127,1210,1290,1372,1450,1532,1614,1685,1768,1851,1931,2012,2091,2172,2253]
