@@ -169,7 +169,7 @@ These are battlefields built around real places, not exact copies. Force sizes a
 
 ## Sound
 
-The game asks for 260 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 261 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
