@@ -172,7 +172,7 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 
 | Battle | When | The ground |
 |---|---|---|
-| Haditha Dam | April 2003 | The road across the top, nine levels inside, a walkway under the falling water and a village below |
+| Haditha Dam | April 2003 | The road across the top, nine levels inside, quarters in a big U around the water, and a village below |
 | Al Asad | April 2003 | Runway, aircraft shelters, control tower and fuel tanks |
 | Ramadi | 2006 | City streets, the Government Center and two outposts by the river |
 | Fallujah, first battle | April 2004 | The cloverleaf and the first blocks of the city |
@@ -189,11 +189,11 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 
 The dam is hollow, and soldiers can fight all the way through it. It has nine levels, numbered on the stairwell walls: five above the river and four below. It is a simplified version of the real one.
 
-- **Ways in:** the two huts on the road across the top, the office door on the valley side, and the walkway doors.
+- **Ways in:** the two huts on the road across the top, the office door on the valley side, the far ends of the quarters, and the walkway doors.
 - **On top:** trucks for the quick reaction force wait along the red curb, by the crane and the hoist towers.
-- **The quarters:** narrow concrete hallways and rooms with plywood doors, lining both sides of an open V. The rooms on the water side have small balconies.
+- **The quarters:** seen from above they make a big U, with the dam as the bottom. A wing runs down each bank, five levels high at the dam and one less with each step, down to a single floor at the far end. Narrow concrete hallways, plywood doors, and a small balcony over the water for the rooms above the ground floor. Each roof is a terrace for the floor above.
 - **The walkway:** it runs along the foot of the dam, underneath the water pouring out.
-- **Further down:** the turbine hall, where you take point B, then the pipe gallery, the inspection gallery and the lowest hallway.
+- **Inside the dam:** stores and workshops around an open middle, then the turbine hall, where you take point B, then the pipe gallery, the inspection gallery and the lowest hallway.
 - **From above:** select soldiers and right click the dam or the B marker to send them inside. Vehicles stay outside. Guards inside don't have to be cleared to win.
 
 ### Night mission: Karma
