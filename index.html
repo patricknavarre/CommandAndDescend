@@ -1478,8 +1478,8 @@ function buildDam(parts){
           light(X(3.3),t-.22,(a+b)/2,rb,2.2,no%3?[1,.86,.62]:[1,.74,.42]);day(X(.8),y+1.5,w,rb,2.4)});
         wall(inn,0,...span(6.3,6.5),rooms[0][0],zb-.03,y,t,hd_,IC);const hb=[...span(6.5,8.4),y,t,first?14.4:za,zb];for(const z of[za+(zb-za)*.3,za+(zb-za)*.78])light(hx,t-.2,z,hb,1.5,[1,.84,.58],2);for(const o of oo)day(X(8.2),y+1.5,(o[0]+o[1])/2,hb,.9);
         if(first)wo.push([13,14,y+1,y+2.1]);const e0=first?12.42:za,e1=zb-(nx&&nx[2].includes(y)?0:.03);sh(0,...span(0,.4),e0,e1,wo,-s);sh(0,...span(8.4,8.8),e0,e1,oo,s);
-        if(!nx||!nx[2].includes(y)){sh(1,zb-.35,zb,xl,xr,[door],1);N_(hx,y,zb-1.2)}
-        if(!first&&!pv)wall(inn,1,za,za+.1,xl+.4,xr-.4,y,t,[door],IC);else if(!first&&!pv[2].includes(y)){sh(1,za,za+.35,xl,xr,y?[door]:[],-1);N_(hx,y,za+1)}
+        if(!nx||!nx[2].includes(y)){sh(1,zb-.35,zb,xl+.02,xr-.02,[door],1);N_(hx,y,zb-1.2)}
+        if(!first&&!pv)wall(inn,1,za,za+.1,xl+.4,xr-.4,y,t,[door],IC);else if(!first&&!pv[2].includes(y)){sh(1,za,za+.35,xl+.02,xr-.02,y?[door]:[],-1);N_(hx,y,za+1)}
         parts.push([box(.3,.35,zb-zn),C2,X(-.1),y-.15,(zn+zb)/2],[box(.3,.35,zb-zn),C2,X(8.9),y-.15,(zn+zb)/2])}
       const R=top+3.2;F_(xl,xr,za,zb,R+.9);
       // The roof of each step is a terrace for the floor above
@@ -1683,7 +1683,9 @@ dam:{n:'Haditha Dam',t:'Battle of Haditha Dam',when:'April 2003',land:'d',era:[6
   keep(x,z){return z<66&&Math.abs(x)<130||z<20||this.river(x,z)<9||Math.abs(x+46)<6},bh:[3,3],
   build(parts,r){pool(-700,700,-700,-12.3,12,'#3f7f92');pool(-40,90,12.2,700,-.9,'#2f6f66');
     // The low bridge downstream, and the road to the village
-    const k0=parts.length;decks.push([-30,68,54.8,65.2,.15]);for(let x=-27;x<68;x+=6)parts.push([box(6,.6,10.6),'#b3a488',x,-.15,60],[box(.9,3.4,9.6),'#a8946f',x-2.9,-1.6,60]);for(const z of[54.8,65.2]){parts.push([box(93,.5,.3),'#b3a488',19.5,.4,z]);bld.push({x:19.5,z,w:46.5,d:.15,top:.65})}
+    const k0=parts.length;decks.push([-38,76,54.8,65.2,.15]);for(let x=-35;x<76;x+=6)parts.push([box(6,.6,10.6),'#b3a488',x,-.15,60],[box(.9,3.4,9.6),'#a8946f',x-2.9,-1.6,60]);for(const[a,b,z]of[[-33.3,17,54.8],[19.4,68.6,54.8],[-35,73.5,65.2]]){parts.push([box(b-a,.5,.3),'#b3a488',(a+b)/2,.4,z]);bld.push({x:(a+b)/2,z,w:(b-a)/2,d:.15,top:.65})}
+    // The deck has to reach firm ground on both banks, or people walk in underneath it. Steps by the gap in the rail lead up out of the water
+    for(const[a,b,f]of[[14,15.2,-1.4],[15.2,16.4,-.9],[16.4,19.6,-.4]]){decks.push([a,b,52.6,54.8,f]);parts.push([box(b-a,f+4,2.2),'#a8946f',(a+b)/2,f/2-2,53.7])}bld.push({x:16.4,z:53.7,w:.6,d:1.1,top:-.55},{x:18.3,z:53.7,w:1.3,d:1.1,top:-.1});
     for(let i=k0;i<parts.length;i++){const q=parts[i];while(q.length<8)q.push(0);q[8]=9}street([[-190,60],[190,60]],7);street([[-46,30],[-46,240]],7);buildDam(parts);
     const wire=[];for(let i=0;i<4;i++){const x=-84-i*10,z=66;const y=H(x,z);block(parts,x,z,4,3,2.8,'#7f867e');for(let k=0;k<3;k++)parts.push([cyl(.16,.24,1.6,8),'#8a5a44',x-1.2+k*1.2,y+3.6,z])}
     for(const[x,z]of[[-84,80],[-78,122],[-74,172],[-70,228]]){const y=H(x,z);bld.push({x,z,w:1.2,d:1.2,top:y+20});for(const[a,b]of[[-1,-1],[-1,1],[1,-1],[1,1]])parts.push([box(.16,21,.16),'#8b8e8a',x+a*.8,y+10,z+b*.8,b*-.05,0,a*.05]);for(let k=0;k<6;k++)parts.push([box(2.2-k*.2,.1,2.2-k*.2),'#8b8e8a',x,y+3+k*3,z]);for(const k of[15,18.5])parts.push([box(9,.2,.3),'#8b8e8a',x,y+k,z]);wire.push([x,y,z])}
@@ -3181,7 +3183,7 @@ $('bEnd').onclick=endTurn;$('bMenu').onclick=mapMenu;$('bPause').onclick=()=>pau
    server only introduces them). The player who opened the room runs the battle (vs 1). The friend's game (vs 2) shows it, about a tenth
    of a second behind, and calls its own side 0, so both see themselves in blue. Whatever unit a player drives is moved and fired on their
    own machine, so it answers at once, and their hits are reported to the other side. */
-const NETOK=!window.claude&&/^http/.test(location.protocol),HOME='https://patricknavarre.github.io/CommandAndDescend/',PRE='cmddescend-',PROTO=13,WN=['rifle','mg','cannon','shell','rocket','bomb','ram','nade'],UT=['inf','tank','plane','hq'];
+const NETOK=!window.claude&&/^http/.test(location.protocol),HOME='https://patricknavarre.github.io/CommandAndDescend/',PRE='cmddescend-',PROTO=14,WN=['rifle','mg','cannon','shell','rocket','bomb','ram','nade'],UT=['inf','tank','plane','hq'];
 const L={on:0,host:0,code:'',peer:null,c:null,f:null,him:null,ready:[0,0],era:1,co:0,diff:1,site:'',got:0,ping:0,iv:0,busy:0},qs=new URLSearchParams(location.search);
 const NT={shots:[],q:[],seq:0,last:-1,off:null,acc:0,gone:new Set(),miss:new Map()};
 const num=(v,a,b)=>{v=+v;return Number.isFinite(v)?clamp(v,a,b):0},cleanName=s=>String(s??'').replace(/[^\p{L}\p{N} _.'-]/gu,'').trim().slice(0,14)||'Player',myName=()=>cleanName(opt.name),hisName=()=>L.him?L.him.n:'your friend';
