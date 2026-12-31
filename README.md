@@ -1,4 +1,4 @@
-# Command and descend
+# Command and Descend
 
 A war strategy game for the browser. Take ground on a turn-based campaign map, command each battle in real time from above, then drop into any soldier, vehicle or aircraft and fight in first person.
 

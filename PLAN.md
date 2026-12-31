@@ -1,4 +1,4 @@
-# Command and descend: plan
+# Command and Descend: plan
 
 Read this first in a new chat. Then do only the batch that was asked for.
 
@@ -52,4 +52,4 @@ Already in the game: ambient occlusion, procedural noise, GPU instancing with cu
 - In co-op both machines must build the same battlefield. New scenery uses its own seeded generator, and anything solid must not depend on graphics settings. Raise `PROTO` when the network messages change.
 - `window.noLoop=1` stops the frame loop for tests; `dev.frame(dt, draw)` steps it. Pass `false`, not `undefined`, to skip drawing.
 - New sounds: put recordings in `masters/` (not in git), run `node tools/sounds.mjs`, then update the README count and the sound sheet.
-- When done: `node --check` the script, commit, push to `main`, and update the Claude version (the artifact titled "Command and descend"). Keep tests to the essentials.
+- When done: `node --check` the script, commit, push to `main`, and update the Claude version (the artifact titled "Command and Descend"). Keep tests to the essentials.

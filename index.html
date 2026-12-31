@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Command and descend</title>
+<title>Command and Descend</title>
 <meta name="claude:search" content="A 3D war strategy game in the browser. Pick an era from World War I to the war in Ukraine, including Afghanistan and Iraq. Take territory turn by turn on a hex map, command real-time battles from above, then drop into any infantryman, tank or plane and fight in first person. Works with a PS5 controller, keyboard and mouse, or touch with an on-screen controller. RTS and FPS hybrid, 4X campaign, tank game, flight combat.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&display=swap">
@@ -40,7 +40,7 @@ button.go{background:var(--blue);border-color:#5aa5e2}button.go:hover{background
 #title button{font-size:21px;min-height:52px;padding:10px 22px}#title .df,#dlg .df{font-size:18px;min-height:44px;padding:6px 16px}.df[aria-pressed=true]{background:var(--blue);border-color:#fff}#diffs b{font:600 18px var(--display)}#padstate{color:var(--soft);font-size:15px!important}
 </style>
 <section id="title">
-  <h1>Command and descend</h1>
+  <h1>Command and Descend</h1>
   <p class="by">Created by a former Marine (’02-’07 OIF Combat Vet)</p>
   <div id="eras" role="group" aria-label="Choose an era"></div>
   <div class="row" id="diffs" role="group" aria-label="Difficulty"></div>
@@ -3281,7 +3281,7 @@ const hello=()=>tx({k:'hi',v:PROTO,n:myName()}),tell=()=>tx({k:'L',era:L.era,co:
 function guestGone(){const n=hisName(),fight=vs,on=ally()&&mode=='battle'&&!B.over,c=L.c;L.c=L.f=L.him=null;L.ready=[0,0];try{c?.close()}catch{}if(on){letGo();B.hold=0;toast(`${n} left. Fight on, or withdraw from the menu`,4);teams();return}if(fight){toTitle();lobby();$('kS').textContent=`${n} left or lost the connection, so the battle is over. The same link still works.`}else{lobDraw();toast(`${n} left the room`,2.5)}}
 function joined(){audio();history.replaceState(null,'',`${location.pathname}?room=${L.code}${location.hash}`);clearInterval(L.iv);L.iv=setInterval(()=>{if(!L.c||!L.c.open)return;tx({k:'pi',t:performance.now()});if(performance.now()-L.got>15000){if(L.host)guestGone();else lost(`The connection to ${hisName()} was lost.`)}},1500);if(mode!='title')toTitle();lobby()}
 function leaveRoom(){clearInterval(L.iv);tx({k:'bye'});const p=L.peer;Object.assign(L,{on:0,host:0,peer:null,c:null,f:null,him:null,busy:0,ready:[0,0]});vs=co=0;mem('');if(p)setTimeout(()=>{try{p.destroy()}catch{}},250);history.replaceState(null,'',location.pathname+location.hash)}
-async function sendLink(){const u=roomURL(),b=$('kC'),f=$('kU');let ok=false;if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Command and descend',text:L.co?'Fight beside me':'Fight me',url:u});return}catch(e){if(e?.name=='AbortError')return}
+async function sendLink(){const u=roomURL(),b=$('kC'),f=$('kU');let ok=false;if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Command and Descend',text:L.co?'Fight beside me':'Fight me',url:u});return}catch(e){if(e?.name=='AbortError')return}
   try{await navigator.clipboard.writeText(u);ok=true}catch{f.focus();f.select();f.setSelectionRange(0,u.length);try{ok=document.execCommand('copy')}catch{}}b.textContent=ok?'Copied':matchMedia('(pointer:coarse)').matches?'Hold the link to copy':`Press ${/Mac/.test(navigator.platform)?'⌘':'Ctrl+'}C to copy`;clearTimeout(sendLink.t);sendLink.t=setTimeout(()=>{if($('kC'))$('kC').textContent='Copy invite link'},ok?2600:8000)}
 function lobby(){vs=co=0;L.ready=[0,0];tx({k:'rd',v:0,r:1});const out=()=>{leaveRoom()};
   dialog(`<h2>Battle room <span id="kN">${L.code}</span></h2><p id="kS" role="status"></p>${L.host?`<div class="inv"><input id="kU" readonly aria-label="Invite link" value="${roomURL()}"><button id="kC">Copy invite link</button></div>`:''}<table id="kT"><tr><th id="kA"></th><td id="kAr"></td></tr><tr><th id="kB"></th><td id="kBr"></td></tr></table><label>Your name<input id="kM" maxlength="14" autocomplete="off"></label><h3>The battle</h3><div class="row" id="kO"><button id="kO1">Together, against the computer</button><button id="kO0">Against each other</button></div><div class="row" id="kD">${DIFF.map((d,i)=>`<button id="kd${i}">${d.n}</button>`).join('')}</div><h3>${L.host?'Pick the war':'The war'}</h3><div class="row" id="kE">${ERAS.map((e,i)=>`<button id="ke${i}">${e.n}</button>`).join('')}</div><div class="row" id="kF"><button id="kf">Random ground</button>${WL.flatMap((_,i)=>FIELDS(i).map(k=>`<button id="kf${k}" data-w="${i}">${BATTLES[k].n}</button>`)).join('')}</div><div class="row"><button class="go" id="kR">Ready</button><button id="kG">Start the battle</button><button id="kX">Leave the room</button></div><p id="kP"></p>`,{kX:out},null);
