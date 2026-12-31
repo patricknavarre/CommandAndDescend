@@ -172,7 +172,7 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 
 | Battle | When | The ground |
 |---|---|---|
-| Haditha Dam | April 2003 | The road across the top, the powerhouse, the spillway and a village below |
+| Haditha Dam | April 2003 | The road across the top, nine levels inside, a walkway under the falling water and a village below |
 | Al Asad | April 2003 | Runway, aircraft shelters, control tower and fuel tanks |
 | Ramadi | 2006 | City streets, the Government Center and two outposts by the river |
 | Fallujah, first battle | April 2004 | The cloverleaf and the first blocks of the city |
@@ -184,6 +184,17 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - If H1 Airfield falls, your base moves to your strongest city and the campaign goes on. You lose only when you have no territory left.
 - At Fallujah you can drive or walk over and under the overpasses. The position underneath has a med kit and grenades.
 - To play one on its own, choose Iraq and press **Fight a battle now**.
+
+### Inside Haditha Dam
+
+The dam is hollow, and soldiers can fight all the way through it. It has nine levels, numbered on the stairwell walls: five above the river and four below. It is a simplified version of the real one.
+
+- **Ways in:** the two huts on the road across the top, the office door on the valley side, and the walkway doors.
+- **On top:** trucks for the quick reaction force wait along the red curb, by the crane and the hoist towers.
+- **The quarters:** narrow concrete hallways and rooms with plywood doors, lining both sides of an open V. The rooms on the water side have small balconies.
+- **The walkway:** it runs along the foot of the dam, underneath the water pouring out.
+- **Further down:** the turbine hall, where you take point B, then the pipe gallery, the inspection gallery and the lowest hallway.
+- **From above:** select soldiers and right click the dam or the B marker to send them inside. Vehicles stay outside. Guards inside don't have to be cleared to win.
 
 ### Night mission: Karma
 
@@ -243,6 +254,7 @@ Everything except recorded sounds is in `index.html`: markup, styles and one scr
 | Enemy pace by difficulty | `endTurn()` and `NERVE` |
 | The wars: maps, cities, battles, unit names | `const WARS` |
 | Named battlefields | `const BATTLES` and `field_()` |
+| Haditha Dam, inside and out | `buildDam()`, `navPath()`, `damSee()` and `damGuards()` |
 | Supply lines | `supply()`, `cut()` and `starve()` |
 | Named units | `roster()`, `recruit()`, `toll()` and `unitCard()` |
 | Open ground and finds | `scatter()`, `discover()` and `claim()` |
