@@ -90,7 +90,8 @@ Every infantryman carries three, and so does the enemy. An ammunition box on the
 From the Vietnam War on, every second infantry squad brings a sniper, on both sides. They count as infantry everywhere else, wear a brimmed hat, and have a crosshair above them in the command view.
 
 - **Take one over:** press ↓ on the controller, 4 on the keyboard, or the Sniper button.
-- **Scope:** L2 or right click. ↑ and ↓, the wheel, or R1 switch between 4x and 8x. One hit drops an infantryman. The rifle can't hurt armor, and there is no rocket launcher.
+- **Scope:** L2 or right click. ↑ and ↓, the wheel, or R1 while scoped switch between 4x and 8x. One hit drops an infantryman. The rifle can't hurt armor, and there is no rocket launcher.
+- **Shotgun:** R1 (F) with the scope down swaps to a six-shot pump shotgun, and back again. It is deadly inside a house or the dam, much weaker past about 25 m, and reaches 40 m at most. Snipers you aren't playing pull theirs out by themselves when someone gets within 14 m.
 - **Steady your aim:** the scope drifts as you breathe. Stand still, lie down, or hold L3 (Shift) to hold your breath for up to four seconds.
 - **Enemy snipers** like houses and lie down before they shoot. Their scope glints when they aim, if nothing is between you.
 
