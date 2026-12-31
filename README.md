@@ -21,7 +21,7 @@ Then open http://localhost:8000.
 - **Supply lines:** a territory needs an unbroken chain of your own ground back to a city. Cut off, it earns nothing, its army fights at three quarters strength with one grenade each and slow reloads, and after three turns it shrinks. A city feeds itself until the other side holds everything around it. The same goes for the enemy.
 - **Named units:** every squad, crew and flight has a real Marine unit's name and Marines with made-up nicknames in it. They gain experience in battles they live through. The Units tab shows their record, lets you change any name, and remembers the fallen.
 - **Battle:** engaging an enemy opens a real-time battle on that ground, with the troops you have in that territory. Losses are permanent.
-- **Winning a battle:** beat every enemy unit. Destroying their HQ cuts off reinforcements and sends their aircraft home, but you still have to clear out whoever is left. They come looking for you, and red markers show where they are. If your HQ falls, nobody else can join you, but you fight on until your last soldier is down, and he can still win it. You get a warning when your HQ is hit, at half strength, and when it is about to fall. Against a friend, destroying the HQ wins.
+- **Winning a battle:** beat every enemy unit. Destroying their HQ cuts off reinforcements and sends their aircraft home, but you still have to clear out whoever is left. They come looking for you, and red markers show where they are. The battle ends only when nobody is left, so the count at the top always matches the red markers. If four minutes pass without another enemy lost, the rest surrender, and the end screen says how many. If your HQ falls, nobody else can join you, but you fight on until your last soldier is down, and he can still win it. You get a warning when your HQ is hit, at half strength, and when it is about to fall. Against a friend, destroying the HQ wins.
 - **Building an army:** plains bring manpower, forests supplies, hills steel and dry steppe fuel. Infantry can be raised in any city, armor needs a factory and aircraft need an airfield.
 - **First person:** take over any unit at any point in the battle. Your staff leads the rest while you fight.
 
@@ -192,9 +192,10 @@ The dam is hollow, and soldiers can fight all the way through it. It has nine le
 - **Ways in:** the two huts on the road across the top, the office door on the valley side, the far ends of the quarters, and the walkway doors.
 - **On top:** trucks for the quick reaction force wait along the red curb, by the crane and the hoist towers.
 - **The quarters:** seen from above they make a big U, with the dam as the bottom. A wing runs down each bank, five levels high at the dam and one less with each step, down to a single floor at the far end. Narrow concrete hallways, plywood doors, and a small balcony over the water for the rooms above the ground floor. Each roof is a terrace for the floor above.
+- **Sound:** inside, everything outside is muffled by the concrete, and more so on the levels below the river. A generator hum and the roar of the river fill the place, loudest near the turbines, and water trickles somewhere far off every so often, with a long echo. Your own `oif_dam_trickle` recordings get the same echo, so leave them dry. The walkway and balconies are open to the air.
 - **The walkway:** it runs along the foot of the dam, underneath the water pouring out.
 - **Inside the dam:** stores and workshops around an open middle, then the turbine hall, where you take point B, then the pipe gallery, the inspection gallery and the lowest hallway.
-- **From above:** select soldiers and right click the dam or the B marker to send them inside. Vehicles stay outside. Guards inside don't have to be cleared to win.
+- **From above:** select soldiers and right click the dam or the B marker to send them inside. Vehicles stay outside. Guards inside count toward winning. They hold their posts until the troops outside are beaten or the enemy HQ falls, then they come out to fight.
 
 ### Night mission: Karma
 
@@ -209,7 +210,7 @@ These are battlefields built around real places, not exact copies. Force sizes a
 
 ## Sound
 
-The game asks for 261 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 269 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
@@ -267,5 +268,5 @@ Campaign progress and settings are saved in the browser's local storage.
 - The tank interior is lit through its vision blocks, by a roof lamp and by the muzzle flash. Sunlight moves across it as the turret turns.
 - Streets, fields and deserts are dressed from a seeded list (`dress()`), so both players in a shared battle see the same things. Scenery is drawn in tiles, only where it is near and in view.
 - Iraqi and Afghan roads have no painted lines: broken tarmac, patches and drifted sand.
-- Vietnam battles have fighting holes, and five of them have a tunnel you can walk through (`tun` and `dig` on a battle). Tunnel guards don't count toward clearing the field.
+- Vietnam battles have fighting holes, and five of them have a tunnel you can walk through (`tun` and `dig` on a battle). Tunnel guards count toward winning, and climb out for the last fight.
 - If a machine is slow, turn off High detail in the options.
