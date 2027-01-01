@@ -29,7 +29,6 @@ Small extras: focus blur for aiming and story scenes only. Reflections in the Eu
 ## Missions to build next, in this order
 
 1. **Mail run**: like the chow run, with Sgt Red Face leading the convoy.
-2. **Karma by night**: leave the firm base, cross the desert, then squeeze through very narrow alleys with houses close on both sides. On the bridge over the Euphrates, Spectre hits an enemy pickup and sets it on fire. The smoke hides the road and one of the other drivers rolls a truck into the river. Just past the bridge overpass is a gas station with fuel tanks up on stilts: park behind its brick wall. Clear the thick palm grove to the north, which is full of enemies, while a sniper shoots from the top of a mosque.
 
 ## Decided against
 
