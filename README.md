@@ -103,7 +103,7 @@ From the Vietnam War on, every second infantry squad brings a sniper, on both si
 
 - **Groups on the controller:** hold ✕ to grow a circle and sweep it over your troops. Tap ✕ twice on a unit for every unit of that kind in view. L1 selects everyone, and holding L2 adds to what you have.
 - **Groups with the mouse:** drag a box, or double click a unit for every one of that kind in view. Shift adds.
-- **Kneel and prone:** press R3 or ○, or C on the keyboard. Each press takes you one step: kneel, lie prone, stand. The button shows what the next press does. The lower you are, the harder you are to spot and hit and the steadier your aim, but the slower you move. Jumping or sprinting gets you up.
+- **Kneel and prone:** press ○, or C on the keyboard. Each press takes you one step: kneel, lie prone, stand. The button shows what the next press does. The lower you are, the harder you are to spot and hit and the steadier your aim, but the slower you move. Jumping or sprinting gets you up.
 - **Camera:** press the touchpad button, or V on the keyboard.
 
 ## Inside the tank
@@ -197,6 +197,7 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - The weapon wheel (hold R3 or T, or tap Weapons on a phone) picks the rifle, bayonet, K-Bar, pistol or grenades. Snipers have a shotgun in place of the bayonet.
 - Suppressors are a rare find beside a med kit, from Vietnam onward: about three battlefields in ten have one. It stays with the soldier who finds it, into the next stage and the next campaign battle.
 - The 7-ton's steering wheel has the spinner knob many Motor-T drivers added.
+- The hands and sleeves you see holding a weapon have skin, glove and cloth textures, folds and stitched cuffs. Your side wears plain uniforms up to Vietnam, the six-color "chocolate chip" desert pattern in the Gulf, and a digital pattern after that. The squad's uniforms match.
 
 ### Inside Haditha Dam
 
