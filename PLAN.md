@@ -26,6 +26,12 @@ Then stop. The next thing is feedback from the Marines who are testing it.
 
 Small extras: focus blur for aiming and story scenes only. Reflections in the Euphrates for Karma at night, only after the water.
 
+## Missions to build next, in this order
+
+1. **FOB under attack**: same map as the chow run. Break through from the firm base and help the Marines hold the FOB.
+2. **Overpass raid**: 20 to 30 Marines and three 7-tons are based under a highway overpass two exits down from the cloverleaf. Clear a building on the edge of Fallujah, take out the man inside, and get everyone back to the firm base.
+3. **Mail run**: like the chow run, with Sgt Red Face leading the convoy.
+
 ## Decided against
 
 Fresnel glow, freeze-frame hitstop, caustics (except maybe Pacific shallows), real-time global illumination.
