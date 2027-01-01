@@ -26,10 +26,6 @@ Then stop. The next thing is feedback from the Marines who are testing it.
 
 Small extras: focus blur for aiming and story scenes only. Reflections in the Euphrates for Karma at night, only after the water.
 
-## Missions to build next, in this order
-
-1. **Mail run**: like the chow run, with Sgt Red Face leading the convoy.
-
 ## Decided against
 
 Fresnel glow, freeze-frame hitstop, caustics (except maybe Pacific shallows), real-time global illumination.
