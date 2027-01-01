@@ -365,6 +365,7 @@ ww1_wind_ambience|Wind over the trenches|s|1
 ww1_voice_orders|Orders and shouts|s|8
 ww1_amb_barrage|Distant barrage|s|5
 ww1_whistle|Officer whistle|s|3
+ww1_music_campaign|World War I campaign map music|s|1
 ww2_rifle_fire_close|Semi-auto rifle: fire, close|p|6
 ww2_rifle_fire_far|Semi-auto rifle: fire, distant|s|4
 ww2_rifle_reload|Semi-auto rifle: reload|s|3
@@ -387,6 +388,7 @@ ww2_amb_bed_loop|Pacific island bed: jungle and surf|p|2
 ww2_wind_ambience|Sea wind in the palms|s|1
 ww2_voice_orders|Orders and shouts|s|8
 ww2_amb_siren|Air raid siren|s|1
+ww2_music_campaign|Pacific campaign map music|s|1
 korea_rifle_fire_close|Semi-auto rifle: fire, close|p|6
 korea_rifle_fire_far|Semi-auto rifle: fire, distant|s|4
 korea_rifle_reload|Semi-auto rifle: reload|s|3
@@ -409,6 +411,7 @@ korea_amb_bed_loop|Winter hills bed|p|2
 korea_wind_ambience|Winter wind|s|1
 korea_voice_orders|Orders and shouts|s|8
 korea_amb_bugle|Bugle calls|s|3
+korea_music_campaign|Korea campaign map music|s|1
 viet_sniper_fire_close|Sniper rifle: fire, close|p|4
 viet_sniper_fire_far|Sniper rifle: fire, distant|s|3
 viet_rifle_fire_close|Automatic rifle: fire, close|p|8
@@ -434,6 +437,7 @@ viet_wind_ambience|Wind in the trees|s|1
 viet_voice_orders|Orders and shouts|s|8
 viet_amb_helicopters|Distant helicopters|s|3
 viet_foley_brush|Leaves and brush|s|6
+viet_music_campaign|Vietnam campaign map music|s|1
 gulf_sniper_fire_close|Sniper rifle: fire, close|p|4
 gulf_sniper_fire_far|Sniper rifle: fire, distant|s|3
 gulf_rifle_fire_close|Assault rifle: fire, close|p|8
@@ -458,6 +462,7 @@ gulf_wind_ambience|Desert wind|s|1
 gulf_voice_orders|Orders and shouts|s|8
 gulf_amb_oilfire_loop|Burning oil well|s|2
 gulf_radio_chatter|Radio chatter|s|8
+gulf_music_campaign|Gulf War campaign map music|s|1
 oef_sniper_fire_close|Sniper rifle: fire, close|p|4
 oef_sniper_fire_far|Sniper rifle: fire, distant|s|3
 oef_rifle_fire_close|Carbine: fire, close|p|8
@@ -487,6 +492,7 @@ oef_enemy_rpg_fly_loop|RPG: in flight|s|3
 oef_enemy_truck_loop|Gun truck: engine|s|2
 oef_enemy_truck_gun|Gun truck: main gun|p|3
 oef_radio_chatter|Radio chatter|s|8
+oef_music_campaign|Afghanistan campaign map music|s|1
 oif_music_campaign|Iraq campaign map music, played in order|s|2
 oif_sniper_fire_close|Sniper rifle: fire, close|p|4
 oif_sniper_fire_far|Sniper rifle: fire, distant|s|3
@@ -544,6 +550,7 @@ ukr_amb_bed_loop|Trench and treeline bed|p|2
 ukr_wind_ambience|Wind over open fields|s|1
 ukr_voice_orders|Orders and shouts|s|8
 ukr_amb_artillery|Distant artillery|s|6
+ukr_music_campaign|Ukraine campaign map music|s|1
 ukr_incoming_shell|Incoming shell|s|4`.split('\n').map(l=>{const[n,label,now,takes]=l.split('|');return[n,{label,now,takes:+takes,loop:/_(loop|wind_ambience)$/.test(n)}]}));
 let AC,master,noise,eng,windG,fallG,fallF;const bus={};
 const LIB=new Map(),MIX={},KINDS=['flac','wav','ogg','m4a','mp3'];
@@ -582,7 +589,9 @@ function flyby(u){const name=N(u.side,'air_flyby'),all=takesOf(name);if(!all.len
 // A jump recording holds two moments: the push off, then the boots landing. Each is played when it happens, so a long drop still lands on time
 function jumpParts(b){const R_=b.sampleRate,w=R_*.005|0,L=b.length/w|0,e=new Float32Array(L);let p=0;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<L*w;i++){const v=Math.abs(d[i]);if(v>e[i/w|0])e[i/w|0]=v}}for(const v of e)p=Math.max(p,v);let k=e.findIndex(v=>v>p*.25);while(k>0&&e[k-1]>p*.04)k--;const cut=(a,z)=>{const n=Math.max(1,z-a),o=AC.createBuffer(b.numberOfChannels,n,R_),fi=.003*R_,fo=.03*R_;for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),q=o.getChannelData(c);for(let j=0;j<n;j++)q[j]=i[a+j]*Math.min(1,j/fi,(n-j)/fo)}return o},at=Math.max(0,k*w-(.004*R_|0));return{up:at>.12*R_?cut(0,at):null,land:cut(at,b.length)}}
 async function decode(t){if(t.buf||t.bad||t.busy||!AC)return;t.busy=1;try{t.buf=await AC.decodeAudioData(typeof t.src=='string'?await(await fetch(t.src)).arrayBuffer():await t.src.arrayBuffer());t.at=firstSound(t.buf);if(t.at<0){t.buf=null;t.bad=1}else if(t.file.includes('all_jump_land'))t.jump=jumpParts(t.buf);else if(/_(wind_ambience|amb_bed_loop)/.test(t.file))t.buf=seamless(t.buf);else{const c=!t.mine&&CUTS[t.file.split('/').pop().replace(/\.[^.]+$/,'')];if(c&&c[c.length-1]/1000<=t.buf.duration)t.cuts=(/_(step|walk)_/.test(t.file)?steps:/_burst/.test(t.file)?bursts:rounds)(t.buf,c)}}catch{t.bad=1;if(typeof t.src=='string')t.el=1}t.busy=0}
-const preload=pre=>{for(const[n]of LIB)if(pre.some(p=>n.startsWith(p)))takesOf(n).forEach(decode)};
+const preload=pre=>{for(const[n]of LIB)if(pre.some(p=>n.startsWith(p))&&!n.endsWith('_music_campaign'))takesOf(n).forEach(decode)};
+// Campaign songs are long: each loads on its own map, and the other wars' songs are let go
+const dropSongs=()=>{const w=WAR()?ERAS[WAR().i].id:'';for(const e of ERAS)if(e.id!=w)takesOf(e.id+'_music_campaign').forEach(t=>t.buf=null)};
 const preloadNow=()=>preload(['all_',...new Set(era.map(e=>ERAS[e].id+'_'))]);
 async function findSounds(){let l=['wilhelm.mp3'];try{const j=await(await fetch('sfx/sounds.json',{cache:'no-cache'})).json();l=j.files||l;Object.assign(MIX,j.mix||{});Object.assign(CUTS,j.cuts||{})}catch{}
   // On a local server that lists folders, new files in sfx/ show up on reload with no other step
@@ -688,7 +697,7 @@ function stepSound(u){const mine=u==me;if(!mine&&u.p.distanceTo(cam.position)>38
 const AMBS={ww1:['amb_barrage','whistle'],ww2:['amb_siren'],korea:['amb_bugle'],viet:['amb_helicopters'],gulf:['radio_chatter'],oef:['radio_chatter'],oif:['radio_chatter'],ukr:['amb_artillery','incoming_shell']};
 const around=(d,y=8)=>{const a=Math.random()*6.283;return V(cam.position.x+Math.sin(a)*d,cam.position.y+y,cam.position.z+Math.cos(a)*d)};
 function scape(dt,live){drawTrace(dt);if(!AC)return;const t=theme(),near_=l=>l.map(u=>[u.p.distanceTo(cam.position),u]).sort((a,b)=>a[0]-b[0]);heat=Math.max(0,heat-dt*.22);turbo(dt);
-  if(mode=='title')sustain('mus','all_music_title',{bus:'mus',fade:.6,top:1});else if(mode=='map')sustain('mus',iraq()&&WAR().i==6?'oif_music_campaign':'all_music_campaign',{bus:'mus',fade:.8,top:1,seq:1});
+  if(mode=='title')sustain('mus','all_music_title',{bus:'mus',fade:.6,top:1});else if(mode=='map')sustain('mus',WAR()?ERAS[WAR().i].id+'_music_campaign':'all_music_campaign',{bus:'mus',fade:.8,top:1,seq:1});
   const bed=mode=='battle'||mode=='result',bedOn=bed&&sustain('amb',t+'_amb_bed_loop',{bus:'amb',out:1,vol:(1-heat*(t=='viet'?.6:.25))*(paused?.4:1),fade:.4}),
     // Wind sits under everything: lower while the shooting is on, muffled indoors and inside a tank, stronger up in an aircraft
     windOn=bed&&sustain('wind',t+'_wind_ambience',{bus:'amb',out:1,vol:.8*(1-heat*.3)*(paused?.4:1)*(me?me.type=='plane'?1.3:inTank()?.3:me.type=='inf'&&(inHouse(me.p)>=0||damIn(me.p)&&!onWalk(me.p)&&!onBal(me.p)||inTower(me.p)&&footing(me.p.x,me.p.z,me.p.y)<inTower(me.p).in_)?.55:1:1),fade:.7});damAir(dt,mode=='battle'&&!paused);if(fallG){let g=0,f=1500;if(DAM&&bed&&!paused){const c=cam.position,d=Math.hypot(Math.max(0,Math.abs(c.x-3.6)-15),c.y-3,c.z-20),w=me&&me.type=='inf'&&damIn(me.p)&&!onWalk(me.p)&&!onBal(me.p);g=.85/(1+(d/13)**1.7)*(w?.4:1);f=w?420:1500}fallG.gain.setTargetAtTime(g,AC.currentTime,.3);fallF.frequency.setTargetAtTime(f,AC.currentTime,.3)}windG.gain.setTargetAtTime(bed&&!bedOn&&!windOn?.05:0,AC.currentTime,.4);
@@ -4420,7 +4429,7 @@ const gpuName=()=>(GPU.match(/(Apple [^,)]+|(?:NVIDIA|AMD|Intel|Radeon|GeForce)[
 
 /* ========== Screens ========== */
 function startFight(b){clearTimeout(endTimer);show('won',0);demo=false;mode='battle';paused=false;tech[0]=G&&!b.sk?G.tech[0]:{};tech[1]=G&&!b.sk?G.tech[1]:{};show('title',0);show('map',0);show('fp',0);show('cmd',1);fl.length=0;battle(b);sel=new Set();hints();toast(B.cv?SITE_.say:b.stg?`${stN()}: ${BATTLES[b.site].n}. ${BATTLES[b.site].say}`:b.sk?rv()?'Take the points, then destroy the enemy HQ':'Take the points, destroy their HQ, then clear out whoever is left':b.def?`Hold ${b.name}: beat every attacker. Destroying their HQ stops reinforcements`:`Take ${b.name}: beat every defender. Destroying their HQ stops reinforcements`,5)}
-function toMap(){mode='map';busy=busy&&true;G.era=G.era||[1,1];if(!G.v){G.era=G.era.map(e=>e==5?7:e);G.v=2}era=[...G.era];demo=false;toast('');if(!B||B.t>0&&units.length)clearBattle();for(const i of['title','cmd','fp'])show(i,0);show('map',1);if(!navId||!$(navId))navId=pick?`h${pick.c}-${pick.r}`:'';drawMap()}
+function toMap(){mode='map';dropSongs();busy=busy&&true;G.era=G.era||[1,1];if(!G.v){G.era=G.era.map(e=>e==5?7:e);G.v=2}era=[...G.era];demo=false;toast('');if(!B||B.t>0&&units.length)clearBattle();for(const i of['title','cmd','fp'])show(i,0);show('map',1);if(!navId||!$(navId))navId=pick?`h${pick.c}-${pick.r}`:'';drawMap()}
 function toTitle(){clearTimeout(endTimer);show('won',0);vs=co=0;mode='title';fl.length=0;$('feed').textContent=$('feed').dataset.s='';busy=false;paused=false;deadT=0;for(const i of['map','cmd','fp','dlg'])show(i,0);show('title',1);drawEras();navId='bSkirmish';show('bContinue',!!load());toast('');startDemo()}
 const diffBtns=()=>'<b>Difficulty</b>'+DIFF.map((d,i)=>`<button class="df" id="df${i}" aria-pressed="${i==opt.diff}">${d.n}</button>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('.df');if(!b)return;opt.diff=+b.id.slice(2);saveOpt();document.querySelectorAll('.df').forEach(x=>x.setAttribute('aria-pressed',x.id==b.id))});
