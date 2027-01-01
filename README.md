@@ -191,6 +191,9 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - If H1 Airfield falls, your base moves to your strongest city and the campaign goes on. You lose only when you have no territory left.
 - At Fallujah you can drive or walk over and under the overpasses. The position underneath has a med kit and grenades.
 - To play one on its own, choose Iraq and press **Fight a battle now**.
+- The rifles are modelled on the real ones and made of their own materials: blued steel, walnut, plastic, anodized aluminium. Soldiers farther away carry a lighter version of the same gun.
+- Spent cases leave through each gun's own port, sized to the round, and bounce where they land. Bolt-action rifles and the shotgun throw theirs when the action is worked. The M1 Garand throws its clip after the last round.
+- Explosions flash and light the ground, burn out into smoke, and throw sparks, dust and pieces of what was hit: earth, wall or metal.
 
 ### Inside Haditha Dam
 
