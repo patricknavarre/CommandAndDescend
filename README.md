@@ -38,6 +38,10 @@ From Vietnam to Iraq, except when you fight against a friend:
 - **Spectre gunship** (5, or ↓ on the controller in command view). Two seats, swapped with R or □. The pilot has a flight deck, and L2 or right click looks out of the left window. The gunner has the gatling gun and a 105 mm howitzer, and the autopilot circles to the left while nobody is flying. In co-op one of you flies while the other shoots; ask to trade seats with the same button. It has 90 seconds of fuel, which comes back while you are away.
 - **Chinook**. Troops board only when you tell them to: select up to eight infantry, then right click the Chinook itself (✕ on it with a controller, or tap it). Its card, or 6, does the same. You get the controls once they are aboard. With nobody selected, its card puts you in the cockpit alone, and □ or R there loads the nearest men. The men loading it ring the aircraft and cover it, then peel off to the ramp one at a time. You can also walk up the ramp. You fly from the cockpit; V or the touchpad switches to the outside view. Hold Space or ✕ to spool up and lift off, C or ○ to come down. It needs flat, open ground, and the troops get out by themselves when it lands. A replacement comes if you lose it.
 
+In Afghanistan and Iraq, except when you fight against a friend:
+
+- **7-ton truck**. It waits near your HQ and carries up to eight. Load it like the Chinook: select infantry, then right click the truck (✕ on it with a controller, or tap it), or use its card or 7. You can also walk up to the tailgate. There are three places, and R or □ moves to the next: the wheel, the machine gun in the ring over the cab, and the back, where you stand and shoot your rifle. In co-op each of you takes a different one. The crew does whatever nobody else is doing: they drive where you order the truck, man the gun, and shoot over the sides. Alone, you can still steer from the gun or the back. Stop and press F or R1 to let everyone out; from the back, you climb down with them and carry on as a soldier. G or L1 loads the nearest men. V or the touchpad switches to the outside view. Another truck comes a minute after you lose one.
+
 ## Eras
 
 World War I, World War II, Korean War, Vietnam War, Gulf War, Afghanistan, Iraq, and Ukraine and Russia. Each has its own weapons, vehicles, aircraft and battlefield. You lead US Marines in every war except Ukraine, where no American Marines have fought and you lead the Ukrainian Marine Corps.
@@ -211,7 +215,7 @@ These are battlefields built around real places, not exact copies. Force sizes a
 
 ## Sound
 
-The game asks for 269 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
+The game asks for 270 sounds by name. Any that isn't recorded yet uses a generated placeholder or stays silent.
 
 - **Try a sound:** open **Sound lab** from the title screen or pause menu, or drop files anywhere on the game. They play right away and stay in that browser. Files are matched by name plus a take number, such as `ww1_rifle_fire_close_01.wav`.
 - **See what plays when:** turn on **Show triggers while playing** in the Sound lab to list each sound's name as the game asks for it.
