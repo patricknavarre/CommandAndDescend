@@ -198,6 +198,7 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - Suppressors are a rare find beside a med kit, from Vietnam onward: about three battlefields in ten have one. It stays with the soldier who finds it, into the next stage and the next campaign battle.
 - The 7-ton's steering wheel has the spinner knob many Motor-T drivers added.
 - The hands and sleeves you see holding a weapon have skin, glove and cloth textures, folds and stitched cuffs. Your side wears plain uniforms up to Vietnam, the six-color "chocolate chip" desert pattern in the Gulf, and a digital pattern after that. The squad's uniforms match.
+- Vehicles, aircraft, houses and walls have rounded edges, shading that shifts from top to bottom, and baked shadow in corners and along the ground. House walls show worn plaster, brick, damp and wood grain.
 
 ### Inside Haditha Dam
 
