@@ -194,6 +194,9 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - The rifles are modelled on the real ones and made of their own materials: blued steel, walnut, plastic, anodized aluminium. Soldiers farther away carry a lighter version of the same gun.
 - Spent cases leave through each gun's own port, sized to the round, and bounce where they land. Bolt-action rifles and the shotgun throw theirs when the action is worked. The M1 Garand throws its clip after the last round.
 - Explosions flash and light the ground, burn out into smoke, and throw sparks, dust and pieces of what was hit: earth, wall or metal.
+- The weapon wheel (hold R3 or T, or tap Weapons on a phone) picks the rifle, bayonet, K-Bar, pistol or grenades. Snipers have a shotgun in place of the bayonet.
+- Suppressors are a rare find beside a med kit, from Vietnam onward: about three battlefields in ten have one. It stays with the soldier who finds it, into the next stage and the next campaign battle.
+- The 7-ton's steering wheel has the spinner knob many Motor-T drivers added.
 
 ### Inside Haditha Dam
 
