@@ -201,6 +201,10 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - Vehicles, aircraft, houses and walls have rounded edges, shading that shifts from top to bottom, and baked shadow in corners and along the ground. House walls show worn plaster, brick, damp and wood grain.
 - The sky has layered clouds lit from the sun's side, haze at the horizon and its own sun height for each war. The sun you see is the light that casts the shadows.
 - Trees have bark, leaflets and needles, rocks are weathered stone, and the far hills have ridges and gullies.
+- Every cab, turret and cockpit has rounded, worn edges with soft shadow in the corners. Aircraft panels have five dials that read your real speed, power, heading, height and climb.
+- The back of the 7-ton holds 8, four on each side, all facing straight out. That includes you: ○ or C changes sides.
+- At night your squad's rifles carry infrared lasers, seen only through the goggles, and tracers streak both ways: orange from your side, green from insurgents. Some glance off and tumble into the sky.
+- The Spectre gunner has a labeled heat view switch: touchpad button, V, or tap it. People and vehicles glow.
 
 ### Inside Haditha Dam
 
