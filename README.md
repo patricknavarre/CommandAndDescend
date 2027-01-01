@@ -184,6 +184,8 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 | Fallujah, second battle | November and December 2004 | The same ground, then the city itself |
 | Baghdad | April 2003 | The avenue to the government district |
 
+- **Hidden caches** (Vietnam on, except inside Haditha Dam): the enemy hides up to three stockpiles behind walls or inside a house, each with its own guards. Get near one to spot it, clear the guards, then stand by it for 5 seconds. Each one gives 70 supplies, heals and reloads your men nearby and slows enemy reinforcements. Every point you capture earns a tip: a yellow circle on the map with a cache inside. In a campaign each is also worth 15 supplies on the map.
+- The 7-ton has a faint turbo whistle when you hold the gas down hard.
 - **Fallujah, start to finish** is a skirmish (and co-op) battle in three stages: the train station, the highway, then the last blocks. Win a stage by holding all three points and destroying their HQ. Your HQ moves up to where theirs stood, and everyone still alive goes with you, patched up and with 90 more supplies. Enemies who get away fall back to the next stage. If you lose, you start again from the stage you reached, also after closing the game (in co-op, until the host closes it).
 - In the three stages the main roads are blocked with serpentines: barriers, wrecks, tires and rubble from one side and then the other, so you have to weave through slowly.
 - The order follows the river, not the calendar. Fallujah and Ramadi can go either way round, and Baghdad opens once you hold the other four.
