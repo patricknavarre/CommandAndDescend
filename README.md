@@ -199,6 +199,8 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 - The 7-ton's steering wheel has the spinner knob many Motor-T drivers added.
 - The hands and sleeves you see holding a weapon have skin, glove and cloth textures, folds and stitched cuffs. Your side wears plain uniforms up to Vietnam, the six-color "chocolate chip" desert pattern in the Gulf, and a digital pattern after that. The squad's uniforms match.
 - Vehicles, aircraft, houses and walls have rounded edges, shading that shifts from top to bottom, and baked shadow in corners and along the ground. House walls show worn plaster, brick, damp and wood grain.
+- The sky has layered clouds lit from the sun's side, haze at the horizon and its own sun height for each war. The sun you see is the light that casts the shadows.
+- Trees have bark, leaflets and needles, rocks are weathered stone, and the far hills have ridges and gullies.
 
 ### Inside Haditha Dam
 
