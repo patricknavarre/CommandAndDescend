@@ -632,9 +632,9 @@ let damG=null,dripT=8;function damAir(dt,on){on=on&&indoors(cam.position);const 
   if(damG)damG.gain.setTargetAtTime(v*.75,AC.currentTime,on?.7:.35);if(on)damDrip(dt)}
 // The 7-ton's turbo: a faint whistle that spools up when you hold the gas down hard, rides the revs through each gear and sighs away when you let off
 let turG=null;function turbo(dt){let u=null,bd=70;for(const q of units)if(q.tr&&!q.dead){const d=q==me?0:q.p.distanceTo(cam.position),h=q.rpm>1150&&(helm(q)=='me'?clamp(ctl.my,0,1)>.55:Math.abs(q.spd)>3)?clamp((q.rpm-1000)/1000,0,1):0;q.tb=(q.tb||0)+clamp(h-(q.tb||0),-dt*1.5,dt*.75);if(d<bd){bd=d;u=q}}
-  const b=u&&mode=='battle'&&!paused?u.tb:0,s=u&&place(u==me?null:u.p),g=b>.02?s.g*Math.pow(b,1.8):0,n='all_truck_turbo_loop';if(has(n)){if(g>.01)sustain('turbo',n,{p:u==me?null:u.p,dt,vol:g*.5,rate:.55+.5*b});return}
+  const b=u&&mode=='battle'&&!paused?u.tb:0,s=u&&place(u==me?null:u.p),g=b>.02?s.g*Math.pow(b,1.8):0,n='all_truck_turbo_loop';if(has(n)){if(g>.01)sustain('turbo',n,{p:u==me?null:u.p,dt,vol:g*.22,rate:.55+.5*b});return}
   if(!turG&&g>0){const out=AC.createGain(),f=AC.createBiquadFilter(),k=AC.createGain(),w=AC.createBufferSource(),pan=AC.createStereoPanner();out.gain.value=0;const o=[1,1.504].map((r,i)=>{const q=AC.createOscillator(),e=AC.createGain();e.gain.value=i?.16:1;q.frequency.value=2200*r;q.connect(e).connect(out);q.start();return q});w.buffer=noise;w.loop=true;f.type='bandpass';f.Q.value=9;k.gain.value=2.2;w.connect(f).connect(k).connect(out);w.start();out.connect(pan).connect(bus.fx);turG={out,o,f,pan}}
-  if(!turG)return;const T=AC.currentTime,hz=1900+b*3900+Math.sin(time*31)*12;turG.o[0].frequency.setTargetAtTime(hz,T,.07);turG.o[1].frequency.setTargetAtTime(hz*1.504,T,.07);turG.f.frequency.setTargetAtTime(hz,T,.07);turG.out.gain.setTargetAtTime(g*(u==me?.016:.03),T,.09);if(s)turG.pan.pan.setTargetAtTime(s.pan||0,T,.1)}
+  if(!turG)return;const T=AC.currentTime,hz=1900+b*3900+Math.sin(time*31)*12;turG.o[0].frequency.setTargetAtTime(hz,T,.07);turG.o[1].frequency.setTargetAtTime(hz*1.504,T,.07);turG.f.frequency.setTargetAtTime(hz,T,.07);turG.out.gain.setTargetAtTime(g*(u==me?.007:.014),T,.09);if(s)turG.pan.pan.setTargetAtTime(s.pan||0,T,.1)}
 function damDrip(dt){if((dripT-=dt)>0)return;dripT=14+Math.random()*20;const c=cam.position;let p=c.clone();for(let i=0;i<12;i++){const a=Math.random()*6.283,d=12+Math.random()*14,q=V(c.x+Math.sin(a)*d,c.y,c.z+Math.cos(a)*d);if(indoors(q)){p=q;break}}if(!snd('oif_dam_trickle',{p,vol:1.3,bus:'hall'}))trickle(p)}
 // Placeholder: small drops with a rising note and a thin run of water under them, sent through the hall reverb
 function trickle(p){const s=place(p),t0=AC.currentTime+.05,L=3+Math.random()*2.5,out=AC.createGain(),sp=AC.createStereoPanner();out.gain.value=.55*s.g*1.6;sp.pan.value=s.pan;out.connect(sp).connect(bus.hall);
@@ -3033,11 +3033,18 @@ function trAnim(u,dt,y0,h){const mine=u==me,v=u.spd,yr=wrap(u.yaw-y0)/Math.max(d
   while(u.figs.length<(inB?CHMAX:n)&&u.figs.length<CHMAX){const i=u.figs.length,q=trMan(u,0);q.g.position.set(TSLOT[i][0],1.49,TSLOT[i][1]);q.g.rotation.y=outA(i);u.men.add(q.g);u.figs.push(q)}
   let own=-1;if(inB&&!u.sm_){u.sm_=trMan(u,1);u.sm_.g.position.set(0,1.49,1.95);u.men.add(u.sm_.g)}if(u.sm_){u.sm_.g.visible=!!inB&&!(s=='b'&&fp);const nb=u.nb&&u.nb[u.nb.length-1],a=inB=='me'?u.la:vs==2?nb&&nb.pitch:u.rs&&u.rs.ty;const r=wrap((a||0)-u.yaw);if(inB)own=bedSlot(r<0?-1:1);if(u.sm_.g.visible){u.sm_.g.rotation.y=r;u.sm_.g.position.set(TSLOT[own][0],1.49,TSLOT[own][1])}}u.own=own;u.figs.forEach((q,i)=>{q.g.visible=near&&bedFree(i,n,own);if(q.g.visible)lodMan(q)});
   u.gm.g.visible=!(fp&&s!='b');{const q=s=='g'&&fp?COCK:MATN;if(u.gun.material!=q)u.gun.material=u.tur.children[0].material=q}u.dm.g.visible=!(s=='d'&&fp);u.cabX.visible=!(s=='d'&&fp)}
+// The driver's air-ride seat: a soft spring with little damping between you and the cab floor. Sharp bumps never reach you, they turn into a slow, deep bounce, and the cab moves around you.
+// Your head also follows the cab's pitch and lean late and gently, and dips when you brake
+function airSeat(u,dt,Y){let s=u.air_s;if(!s||Math.abs(Y-s.Y)>1.2||time-s.t>.5)s=u.air_s={Y,y:0,v:0,p:u.pitch,r:u.roll,d:0,n:0,w:u.spd,b:0};s.t=time;
+  s.d+=u.spd*dt;const k=Math.min(1,Math.abs(u.spd)/5),b=k*(.014*Math.sin(s.d*.43)+.01*Math.sin(s.d*.71+1.7)+.006*Math.sin(s.d*1.6+.6)),h=Math.max(dt,.001),f=clamp((Y-s.Y+b-s.b)/h,-2.2,2.2);s.Y=Y;s.b=b;
+  for(let i=0,n=Math.ceil(h*120);i<n;i++){const q=h/n,e=Math.max(0,Math.abs(s.y)-.07)*Math.sign(s.y);s.v+=(-36*s.y-170*e-3*s.v)*q;s.y+=(s.v-f)*q}
+  s.y=clamp(s.y,-.2,.15);if(calm)return{o:0,p:u.pitch,r:u.roll};const a=clamp((u.spd-s.w)/h,-9,5);s.w=u.spd;s.n+=(a*.0055-s.n)*Math.min(1,dt*3.5);const m=Math.min(1,dt*2.6);s.p+=(u.pitch-s.p)*m;s.r+=(u.roll*.8-s.r)*m;
+  return{o:s.y,p:clamp(s.p,u.pitch-.07,u.pitch+.07)+s.n,r:clamp(s.r,u.roll-.06,u.roll+.06)}}
 function trCam(u,dt,settled){hideVM();u.g.visible=true;const s=u.seat;
   if(thirdP){te.set(clamp((s=='g'?u.ap:u.lp),-1,.6)-.1,s=='g'?u.ay:s=='b'?u.la:u.yaw+u.la,0);tq.setFromEuler(te);tp.set(0,5.4,12.5).applyQuaternion(tq).add(u.p);tp.y=Math.max(tp.y,H(tp.x,tp.z)+.8);return}
   if(s=='g'){te.set(u.ap,u.ay,u.roll*.3);tq.setFromEuler(te);tp.copy(gunEye(u))}
   else if(s=='b'){te.set(u.lp,u.la,u.roll*.3);tq.setFromEuler(te);tp.copy(bedEye(u));if(Math.abs(u.spd)>1)tp.y+=Math.sin(time*11)*.012;rifle.visible=settled;if(settled){animVM(u.rf,dt);nadeVM.visible=false}}
-  else{te.set(u.pitch,u.yaw,u.roll);tq.setFromEuler(te);tp.set(...TRE).applyQuaternion(tq).add(u.p);te.set(u.lp-.16,u.la,0);tq.multiply(bqL.setFromEuler(te));u.cab.visible=settled;if(settled){trDials(u);trLit(u)}}}
+  else{te.set(u.pitch,u.yaw,u.roll);tq.setFromEuler(te);tp.set(...TRE).applyQuaternion(tq).add(u.p);const r=airSeat(u,dt,tp.y);tp.y+=r.o;te.set(r.p,u.yaw,r.r);tq.setFromEuler(te);te.set(u.lp-.16,u.la,0);tq.multiply(bqL.setFromEuler(te));u.cab.visible=settled;if(settled){trDials(u);trLit(u)}}}
 
 /* ---------- Battles in stages ----------
    b.stg={k,i}: which battle and how far in. Winning a stage moves your HQ up to where theirs stood and builds the next stretch of city, 390 m on.
