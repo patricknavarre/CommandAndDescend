@@ -185,6 +185,8 @@ Choose **Iraq** and start a campaign to fight down the Euphrates from the Syrian
 | Baghdad | April 2003 | The avenue to the government district |
 
 - **Hidden caches** (Vietnam on, except inside Haditha Dam): the enemy hides up to three stockpiles behind walls or inside a house, each with its own guards. Get near one to spot it, clear the guards, then stand by it for 5 seconds. Each one gives 70 supplies, heals and reloads your men nearby and slows enemy reinforcements. Every point you capture earns a tip: a yellow circle on the map with a cache inside. In a campaign each is also worth 15 supplies on the map.
+- Ukraine has four looks: burned pine woods in the mist (Krynky and forest territory), shelled apartment blocks under patchy snow (Mariupol and towns), open country in a whiteout, and summer villages with green sheet fences (Davydiv Brid, Staromaiorske, Urozhaine). In mist and snow, nobody spots as far.
+- The gun swings with each stride when you run. Sunlight slides along it, it throws its shadow on your hands and sleeves, and it dulls when you step into shade.
 - The 7-ton has a faint turbo whistle when you hold the gas down hard.
 - The driver sits on an air-ride seat: bumps turn into a slow, soft bounce.
 - **Fallujah, start to finish** is a skirmish (and co-op) battle in three stages: the train station, the highway, then the last blocks. Win a stage by holding all three points and destroying their HQ. Your HQ moves up to where theirs stood, and everyone still alive goes with you, patched up and with 90 more supplies. Enemies who get away fall back to the next stage. If you lose, you start again from the stage you reached, also after closing the game (in co-op, until the host closes it).
